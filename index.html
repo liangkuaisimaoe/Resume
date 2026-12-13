@@ -440,8 +440,8 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
       </div>
       <p class="hero-sub"><span data-k="sub">大专 · 动漫制作技术 · 2027届毕业生</span></p>
       <ul class="hero-meta">
-        <li><span class="ico">📞</span><a href="tel:13800000000"><span data-k="phone">15159350129</span></a></li>
-        <li><span class="ico">✉️</span><a href="mailto:zhangming@example.com"><span data-k="email">3478958142@qq.com</span></a></li>
+        <li><span class="ico">📞</span><a href="tel:15159350129"><span data-k="phone">15159350129</span></a></li>
+        <li><span class="ico">✉️</span><a href="mailto:3478958142@qq.com"><span data-k="email">3478958142@qq.com</span></a></li>
         <li><span class="ico">📍</span>意向城市：<span data-k="city">福州</span></li>
       </ul>
     </div>
@@ -1004,6 +1004,29 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     toast('已移除头像（点保存或完成编辑后生效）');
   });
 
+  /* 同步联系方式链接 */
+  function syncContactLinks() {
+    const phoneEl = document.querySelector('[data-k="phone"]');
+    const emailEl = document.querySelector('[data-k="email"]');
+    
+    if (phoneEl) {
+      const phoneText = phoneEl.textContent.trim();
+      const phoneLink = phoneEl.closest('a');
+      if (phoneLink) {
+        const purePhone = phoneText.replace(/[^\d+]/g, ''); 
+        phoneLink.href = 'tel:' + purePhone;
+      }
+    }
+    
+    if (emailEl) {
+      const emailText = emailEl.textContent.trim();
+      const emailLink = emailEl.closest('a');
+      if (emailLink) {
+        emailLink.href = 'mailto:' + emailText;
+      }
+    }
+  }
+
   function normalizeData(d) {
     const base = JSON.parse(JSON.stringify(BUILTIN_DEFAULT));
     if (!d || typeof d !== 'object') return base;
@@ -1049,6 +1072,8 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
       const a = localStorage.getItem(KEY_AVATAR);
       if (a) setAvatar(a);
     } catch (e) {}
+
+    syncContactLinks(); // 加载数据后同步一次
   }
 
   function collectContent() {
@@ -1084,6 +1109,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
       if (s.content && s.content[el.dataset.k] != null) el.innerHTML = s.content[el.dataset.k];
     });
     setAvatar(s.avatar || '');
+    syncContactLinks();
     renderAll();
     syncMini();
   }
@@ -1344,6 +1370,12 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
       }
       return;
     }
+    
+    // 实时同步联系方式跳转
+    if (e.target.closest('[data-k="phone"], [data-k="email"]')) {
+      syncContactLinks();
+    }
+    
     if (e.target.closest('[data-k]')) return;
   });
 
@@ -1632,6 +1664,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
 
     if (!editing) {
       if (!opts.skipPersist) {
+        syncContactLinks();
         persist(true);
         if (!silent) toast('✓ 修改已保存');
       }
@@ -1681,6 +1714,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
   btnCancelEdit.addEventListener('click', cancelEdit);
 
   btnSave.addEventListener('click', () => {
+    syncContactLinks();
     persist(false);
     syncMini();
     if (editing) editSnapshot = takeSnapshot();
@@ -1778,6 +1812,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     if (!ADMIN_ENABLED) return;
 
     clearDragState();
+    syncContactLinks();
 
     if (editing) setEdit(false, true);
     persist(true);
