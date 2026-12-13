@@ -239,10 +239,18 @@ body.editing .cert{padding-right:36px}
 .portfolio-card{
   display:flex;align-items:center;gap:10px;
   padding:13px 15px;border:1px solid var(--line);border-radius:12px;
-  background:#fcfdff;transition:.2s;position:relative;cursor:pointer;
+  background:#fcfdff;transition:.2s;position:relative;
 }
-.portfolio-card:hover{border-color:#cfdcf5;background:#f8fbff;box-shadow:0 10px 24px -16px rgba(16,24,40,.3)}
+.portfolio-card.has-link{cursor:pointer}
+.portfolio-card.has-link:hover{border-color:var(--accent);background:#f8fbff;box-shadow:0 10px 24px -16px rgba(16,24,40,.3)}
+.portfolio-card.has-link:hover .pf-url{color:var(--accent);text-decoration:underline}
+.portfolio-card.has-link::after{
+  content:"↗";position:absolute;right:14px;bottom:14px;
+  font-size:14px;color:var(--ink-3);transition:color .2s;
+}
+.portfolio-card.has-link:hover::after{color:var(--accent)}
 body.editing .portfolio-card{cursor:default;padding-right:36px}
+body.editing .portfolio-card::after{display:none}
 .pf-body{flex:1;min-width:0}
 .pf-body strong{display:block;font-size:14px;font-weight:700;line-height:1.4}
 .pf-url{
@@ -254,12 +262,21 @@ body.editing .portfolio-card{cursor:default;padding-right:36px}
 .work-list{display:grid;gap:12px}
 .work-card{
   position:relative;padding:16px 18px;border:1px solid var(--line);border-radius:12px;
-  background:#fff;transition:.2s;cursor:pointer;
+  background:#fff;transition:.2s;
 }
-.work-card:hover{border-color:#cfdcf5;background:#f8fbff;box-shadow:0 12px 28px -18px rgba(16,24,40,.35)}
+.work-card.has-link{cursor:pointer}
+.work-card.has-link:hover{border-color:var(--accent);background:#f8fbff;box-shadow:0 12px 28px -18px rgba(16,24,40,.35)}
+.work-card.has-link:hover h3{color:var(--accent)}
+.work-card.has-link:hover .work-link{color:var(--accent);text-decoration:underline}
+.work-card.has-link::after{
+  content:"↗";position:absolute;right:16px;bottom:16px;
+  font-size:16px;color:var(--ink-3);transition:color .2s;
+}
+.work-card.has-link:hover::after{color:var(--accent)}
 body.editing .work-card{cursor:default;padding-right:36px}
+body.editing .work-card::after{display:none}
 .work-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
-.work-head h3{font-size:15px;font-weight:700;line-height:1.4}
+.work-head h3{font-size:15px;font-weight:700;line-height:1.4;transition:color .2s}
 .work-data{
   font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#0f766e;
   background:#e7f7f1;padding:2px 9px;border-radius:999px;white-space:nowrap;
@@ -268,6 +285,7 @@ body.editing .work-card{cursor:default;padding-right:36px}
 .work-link{
   display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);
   text-decoration:underline;text-underline-offset:3px;word-break:break-all;
+  transition:color .2s;
 }
 
 .exp{position:relative;padding-left:24px;margin-bottom:28px}
@@ -400,7 +418,7 @@ body.editing [data-k]:focus,body.editing [data-field]:focus{outline:2px solid va
 
 <script id="resume-bootstrap">
 window.__RESUME_EXPORTED__ = true;
-window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","role":"AIGC创作评测工程师","sub":"大专 · 动漫制作技术 · 2027届毕业生","phone":"15159350129","email":"3478958142@qq.com","city":"福州","available":"2027年3月","eduSchool":"福州软件职业技术学院","eduDate":"2023.09 – 2026.06","eduMajor":"动漫制作技术 · 大专（全日制）","eduRank":"7 / 51（前 10%）","eduCourse":"二维场景设计（96/100）、二维角色设计（93.6/100）、动画剧本分镜设计（94.2/100）、二维动画短片实训（90/100）、数字特效进阶（90/100）、人工智能应用实训（84/100）"},"data":{"tools":["lib TV","即梦","可灵","剪映","running hub"],"skills":[{"lv":"掌握","text":"AI 视频生成工具（可灵、即梦、lib TV），可独立完成剧情创作→资产生成→分镜脚本 → 分镜出图 → 视频生成 → 成片的 AIGC 视频全流程"},{"lv":"掌握","text":"能独立完成角色三视图、场景概念图的批量生成与风格统一"},{"lv":"掌握","text":"Premiere Pro 与剪映专业版，可独立完成 AIGC 短视频的剪辑、字幕、调色与音效包装，单条 一到五分钟成片"}],"certs":[{"title":"动画制作员三级证书","sub":"2026.09.23"}],"portfolio":[{"name":"作品合集 · 网盘","url":""}],"works":[{"title":"AIGC 水彩风短片《传承》","desc":"独立完成脚本、分镜、AI 出图与视频生成，后期剪辑调色与配音。","data":"\u003cbr>","url":""},{"title":"AIGC写实CG风格《零号》","desc":"AI全流程制作，后期调整体调色与配音","data":"\u003cbr>","url":""}],"exps":[{"title":"AIGC 视频创作商单 ·系列短片","date":"2026.03– 2026.09","org":"个人承接外包项目","points":["为本地商家制作AIGC系列短片10集，单条报价200/1分钟","独立完成剧本分镜、资产生成、视频生成与剪辑交付。"]},{"title":"AIGC 漫剧创作实训 · 全流程制作","date":"2026.03 – 2026.08","org":"福州软件职业技术学院 ——2026年春季特训营AIGC漫剧工坊、暑期AI漫剧设计","points":["使用可灵、即梦、story独立完成3条&nbsp;AI 生成短片。","用 剪映 完成 \u003cspan class=\"hl\">13条\u003c/span>AIGC 视频的剪辑、字幕与音效包装。"]},{"title":"AIGC视频制作实训 · 漫剧","date":"2026.03 – 2026.07","org":"福州软件职业技术学院 ·——校企合作项目","points":["负责部分美术资产生成、分镜绘制与 AI 出图、成片剪辑与音效匹配、独立完成 \u003cspan class=\"hl\">8集\u003c/span>内容，审核全部通过。","负责分镜绘制与 AI 出图、，合作完成成片剪辑与音效匹配，共&nbsp;&nbsp;\u003cspan class=\"hl\" style=\"color: rgb(22, 28, 36);\">1集\u003c/span>内容，审核通过。"]}],"practices":[{"title":"校园AI党宣视频项目制作","date":"2026.11 – 2026.12","org":"福州软件职业技术学院","points":["负责学校党宣内容的策划、生成与剪辑，累计产出 \u003cspan class=\"hl\">2 条\u003c/span>，最高单条点赞 \u003cspan class=\"hl\">3000+\u003c/span>。"]}],"honors":[{"title":"元宇宙特训营AI漫剧工坊二等奖","sub":"AIGC 视频类 · 2026.04"},{"title":"暑期AI漫剧设计三等奖","sub":"AIGC视频类·2026.08"},{"title":"2025~2026学年第一学期二等奖学金","sub":""},{"title":"2025~2026学年第二学期三等奖学金","sub":""}],"summary":["熟悉 AIGC 视频创作全流程，累计完成 20+ 条 AI 生成漫剧、短片，能独立完成从脚本到成片的交付。","习惯复盘创作效果，实训期间累计整理生成参数与出片记录 100+ 条，习惯保存可复用的提示词库与工作流。","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">具备较强的规则意识和数据处理能力。在工作中，我习惯条理清晰地推进任务，擅长搭建标准化、高效率的流程体系。做事踏实可靠，对细节把控严格，能够确保各项工作按规范落实。\u003c/span>","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">具备较强的内驱力、自信心。喜欢有明确目标感的工作，具备一定的说服力和沟通协调能力。\u003c/span>","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">更倾向于解决实际问题，注重看得见、摸得着的实操成果。擅长将宏观的规划转化为具体的执行动作，确保方案能够真刀真枪地落地见效。\u003c/span>"]},"avatar":""};
+window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","role":"AIGC创作评测工程师","sub":"大专 · 动漫制作技术 · 2027届毕业生","phone":"15159350129","email":"3478958142@qq.com","city":"福州","available":"2027年3月","eduSchool":"福州软件职业技术学院","eduDate":"2022.09 – 2027.06","eduMajor":"动漫制作技术 · 大专（全日制）","eduRank":"7 / 51（前 10%）","eduCourse":"二维场景设计（96/100）、二维角色设计（93.6/100）、动画剧本分镜设计（94.2/100）、二维动画短片实训（90/100）、数字特效进阶（90/100）、人工智能应用实训（84/100）"},"data":{"tools":["lib TV","即梦","可灵","剪映","running hub","deepseek"],"skills":[{"lv":"掌握","text":"AI 视频生成工具（可灵、即梦、lib TV），可独立完成剧情创作→资产生成→分镜脚本 → 分镜出图 → 视频生成 → 成片的 AIGC 视频全流程"},{"lv":"掌握","text":"能独立完成角色三视图、场景概念图的批量生成与风格统一"},{"lv":"掌握","text":"Premiere Pro 与剪映专业版，可独立完成 AIGC 短视频的剪辑、字幕、调色与音效包装，单条 一到五分钟成片"}],"certs":[{"title":"动画制作员三级证书","sub":"2026.09.23"}],"portfolio":[{"name":"作品合集 · 网盘","url":"通过网盘分享的文件：《作品集》.mov链接: https://pan.baidu.com/s/14CZQ_wqCkEmuMnlDaiPvCg?pwd=tcsw 提取码: tcsw --来自百度网盘超级会员v4的分享"}],"works":[{"title":"AIGC水彩风短片《传承》","desc":"独立完成脚本、分镜、AI 出图与视频生成，后期剪辑调色与配音。","data":"","url":""},{"title":"AIGC写实CG风《零号》","desc":"AI全流程制作，后期调整体调色与配音。","data":"","url":""}],"exps":[{"title":"AIGC 视频创作商单 ·系列短片","date":"2026.03– 2026.09","org":"个人承接外包项目","points":["为本地商家制作AIGC系列短片10集，单条报价200/1分钟","独立完成剧本分镜、资产生成、视频生成与剪辑交付。"]},{"title":"AIGC 漫剧创作实训 · 全流程制作","date":"2026.03 – 2026.08","org":"福州软件职业技术学院 ——2026年春季特训营AIGC漫剧工坊、暑期AI漫剧设计","points":["使用可灵、即梦、story独立完成3条&nbsp;AI 生成短片。","用 剪映 完成 \u003cspan class=\"hl\">13条\u003c/span>AIGC 视频的剪辑、字幕与音效包装。"]},{"title":"AIGC视频制作实训 · 漫剧","date":"2026.03 – 2026.07","org":"福州软件职业技术学院 ·——校企合作项目","points":["负责部分美术资产生成、分镜绘制与 AI 出图、成片剪辑与音效匹配、独立完成 \u003cspan class=\"hl\">8集\u003c/span>内容，审核全部通过。","负责分镜绘制与 AI 出图、，合作完成成片剪辑与音效匹配，共&nbsp;&nbsp;\u003cspan class=\"hl\" style=\"color: rgb(22, 28, 36);\">1集\u003c/span>内容，审核通过。"]}],"practices":[{"title":"校园AI党宣视频项目制作","date":"2026.11 – 2026.12","org":"福州软件职业技术学院","points":["负责学校党宣内容的策划、生成与剪辑，累计产出 \u003cspan class=\"hl\">2 条\u003c/span>。"]}],"honors":[{"title":"元宇宙特训营AI漫剧工坊二等奖","sub":"AIGC 视频类 · 2026.04"},{"title":"暑期AI漫剧设计三等奖","sub":"AIGC视频类·2026.08"},{"title":"2025~2026学年第一学期二等奖学金","sub":""},{"title":"2025~2026学年第二学期三等奖学金","sub":""}],"summary":["熟悉 AIGC 视频创作全流程，累计完成 20+ 条 AI 生成漫剧、短片，能独立完成从脚本到成片的交付。","习惯复盘创作效果，实训期间累计整理生成参数与出片记录 100+ 条，习惯保存可复用的提示词库与工作流。","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">具备较强的规则意识和数据处理能力。在工作中，我习惯条理清晰地推进任务，擅长搭建标准化、高效率的流程体系。做事踏实可靠，对细节把控严格，能够确保各项工作按规范落实。\u003c/span>","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">具备较强的内驱力、自信心。喜欢有明确目标感的工作，具备一定的说服力和沟通协调能力。\u003c/span>","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">更倾向于解决实际问题，注重看得见、摸得着的实操成果。擅长将宏观的规划转化为具体的执行动作，确保方案能够真刀真枪地落地见效。\u003c/span>"]},"avatar":""};
 </script>
 
 <div class="mini-bar" id="miniBar">
@@ -484,6 +502,12 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
           <span data-field="tools" data-i="4" data-key="text">running hub</span>
           <button class="chip-del" type="button" data-act="del-tool" data-i="4" title="删除标签">×</button>
         </span>
+      
+        <span class="tool-chip" data-sort-index="5">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="tools" data-i="5" data-key="text">deepseek</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="5" title="删除标签">×</button>
+        </span>
       </div>
     <div class="list-actions">
       <button class="item-add" type="button" data-act="add-tool">＋ 添加工具标签</button>
@@ -541,14 +565,14 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     <div id="portfolioBlock">
       <h3 class="sub-title">作品集入口</h3>
       <div class="portfolio-grid" id="portfolioGrid" data-sortable="portfolio">
-          <div class="portfolio-card" data-url="" data-i="0" data-sort-index="0">
-            <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <a class="portfolio-card has-link" href="https://pan.baidu.com/s/14CZQ_wqCkEmuMnlDaiPvCg?pwd=tcsw" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;" data-i="0" data-sort-index="0">
+            
             <div class="pf-body">
               <strong data-field="portfolio" data-i="0" data-key="name">作品合集 · 网盘</strong>
-              <span class="pf-url is-empty" data-field="portfolio" data-i="0" data-key="url">待补充链接</span>
+              <span class="pf-url " data-field="portfolio" data-i="0" data-key="url">通过网盘分享的文件：《作品集》.mov链接: https://pan.baidu.com/s/14CZQ_wqCkEmuMnlDaiPvCg?pwd=tcsw 提取码: tcsw&nbsp;--来自百度网盘超级会员v4的分享</span>
             </div>
-            <button class="item-del" type="button" data-act="del-item" data-field="portfolio" data-i="0" title="删除入口">×</button>
-          </div>
+            
+          </a>
         </div>
       <div class="list-actions">
         <button class="item-add" type="button" data-act="add-item" data-field="portfolio">＋ 添加作品集入口</button>
@@ -558,28 +582,28 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     <div id="worksBlock">
       <h3 class="sub-title">精选代表作</h3>
       <div class="work-list" id="workList" data-sortable="works">
-        <article class="work-card" data-url="" data-sort-index="0">
-          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
-          <div class="work-head">
-            <h3 data-field="works" data-i="0" data-key="title">AIGC 水彩风短片《传承》</h3>
-            <span class="work-data" data-field="works" data-i="0" data-key="data"><br></span>
-          </div>
-          <p data-field="works" data-i="0" data-key="desc">独立完成脚本、分镜、AI 出图与视频生成，后期剪辑调色与配音。</p>
-          
-          <button class="item-del" type="button" data-act="del-item" data-field="works" data-i="0" title="删除代表作">×</button>
-        </article>
-      
-        <article class="work-card" data-url="" data-sort-index="1">
-          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
-          <div class="work-head">
-            <h3 data-field="works" data-i="1" data-key="title">AIGC写实CG风格《零号》</h3>
-            <span class="work-data" data-field="works" data-i="1" data-key="data"><br></span>
-          </div>
-          <p data-field="works" data-i="1" data-key="desc">AI全流程制作，后期调整体调色与配音</p>
-          
-          <button class="item-del" type="button" data-act="del-item" data-field="works" data-i="1" title="删除代表作">×</button>
-        </article>
-      </div>
+          <article class="work-card " data-i="0" data-sort-index="0">
+            
+            <div class="work-head">
+              <h3 data-field="works" data-i="0" data-key="title">AIGC水彩风短片《传承》</h3>
+              <span class="work-data" data-field="works" data-i="0" data-key="data"></span>
+            </div>
+            <p data-field="works" data-i="0" data-key="desc">独立完成脚本、分镜、AI 出图与视频生成，后期剪辑调色与配音。</p>
+            
+            
+          </article>
+        
+          <article class="work-card " data-i="1" data-sort-index="1">
+            
+            <div class="work-head">
+              <h3 data-field="works" data-i="1" data-key="title">AIGC写实CG风《零号》</h3>
+              <span class="work-data" data-field="works" data-i="1" data-key="data"></span>
+            </div>
+            <p data-field="works" data-i="1" data-key="desc">AI全流程制作，后期调整体调色与配音。</p>
+            
+            
+          </article>
+        </div>
       <div class="list-actions">
         <button class="item-add" type="button" data-act="add-item" data-field="works">＋ 添加代表作</button>
       </div>
@@ -687,7 +711,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
           
       <li data-sort-index="0">
         <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
-        <span data-field="practices" data-i="0" data-key="points" data-j="0">负责学校党宣内容的策划、生成与剪辑，累计产出 <span class="hl">2 条</span>，最高单条点赞 <span class="hl">3000+</span>。</span>
+        <span data-field="practices" data-i="0" data-key="points" data-j="0">负责学校党宣内容的策划、生成与剪辑，累计产出 <span class="hl">2 条</span>。</span>
         <button class="item-del" type="button" data-act="del-point" data-field="practices" data-i="0" data-j="0" title="删除这条要点">×</button>
       </li>
     
@@ -752,7 +776,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     <h2 class="sec-title"><span class="sec-num">06</span>教育背景</h2>
     <div class="edu-head">
       <h3 data-k="eduSchool">福州软件职业技术学院</h3>
-      <span data-k="eduDate">2023.09 – 2026.06</span>
+      <span data-k="eduDate">2022.09 – 2027.06</span>
     </div>
     <p class="edu-major" data-k="eduMajor">动漫制作技术 · 大专（全日制）</p>
     <div class="edu-rows">
@@ -1027,6 +1051,30 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     }
   }
 
+  /* 智能提取合法 URL */
+  function cleanUrl(url) {
+    if (!url) return '';
+    let str = String(url).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+    if (!str) return '';
+    
+    // 匹配带有 http/https 的链接，并截断中文
+    let match = str.match(/https?:\/\/[^\s]+/i);
+    if (match) {
+      return match[0].replace(/[\u4e00-\u9fa5，。；、！？]+$/, '');
+    }
+    
+    // 匹配常见域名
+    let domainMatch = str.match(/([a-zA-Z0-9-]+\.[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+[^\s\u4e00-\u9fa5]*)/);
+    if (domainMatch) return 'https://' + domainMatch[0];
+    
+    // 提取 BV 号
+    match = str.match(/(BV[0-9A-Za-z]+)/);
+    if (match) return 'https://www.bilibili.com/video/' + match[1];
+    
+    // 兜底直接加 https://，并去除所有空格及中文
+    return 'https://' + str.split(/[\s\u4e00-\u9fa5]+/)[0];
+  }
+
   function normalizeData(d) {
     const base = JSON.parse(JSON.stringify(BUILTIN_DEFAULT));
     if (!d || typeof d !== 'object') return base;
@@ -1073,7 +1121,7 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
       if (a) setAvatar(a);
     } catch (e) {}
 
-    syncContactLinks(); // 加载数据后同步一次
+    syncContactLinks();
   }
 
   function collectContent() {
@@ -1223,15 +1271,22 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     } else {
       box.innerHTML = data.portfolio.map((p, i) => {
         const url = p.url || '';
+        const clean = cleanUrl(url);
+        const hasLink = !editing && clean;
+        
+        // 如果非编辑模式且有链接，渲染成 a 标签
+        const tag = hasLink ? 'a' : 'div';
+        const attrs = hasLink ? `href="${esc(clean)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;"` : '';
+
         return `
-          <div class="portfolio-card" data-url="${esc(url)}" data-i="${i}" data-sort-index="${i}">
-            ${DRAG_HANDLE_HTML}
+          <${tag} class="portfolio-card ${hasLink ? 'has-link' : ''}" ${attrs} data-i="${i}" data-sort-index="${i}">
+            ${editing ? DRAG_HANDLE_HTML : ''}
             <div class="pf-body">
               <strong data-field="portfolio" data-i="${i}" data-key="name">${esc(p.name || '')}</strong>
               <span class="pf-url ${url ? '' : 'is-empty'}" data-field="portfolio" data-i="${i}" data-key="url">${url ? esc(url) : '待补充链接'}</span>
             </div>
-            <button class="item-del" type="button" data-act="del-item" data-field="portfolio" data-i="${i}" title="删除入口">×</button>
-          </div>
+            ${editing ? `<button class="item-del" type="button" data-act="del-item" data-field="portfolio" data-i="${i}" title="删除入口">×</button>` : ''}
+          </${tag}>
         `;
       }).join('');
     }
@@ -1243,18 +1298,28 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     if (!data.works.length) {
       box.innerHTML = '<div class="list-empty">暂无精选代表作，可点下方添加</div>';
     } else {
-      box.innerHTML = data.works.map((w, i) => `
-        <article class="work-card" data-url="${esc(w.url || '')}" data-sort-index="${i}">
-          ${DRAG_HANDLE_HTML}
-          <div class="work-head">
-            <h3 data-field="works" data-i="${i}" data-key="title">${w.title || ''}</h3>
-            <span class="work-data" data-field="works" data-i="${i}" data-key="data">${w.data || ''}</span>
-          </div>
-          <p data-field="works" data-i="${i}" data-key="desc">${w.desc || ''}</p>
-          ${w.url ? `<span class="work-link" data-field="works" data-i="${i}" data-key="url">${esc(w.url)}</span>` : ''}
-          <button class="item-del" type="button" data-act="del-item" data-field="works" data-i="${i}" title="删除代表作">×</button>
-        </article>
-      `).join('');
+      box.innerHTML = data.works.map((w, i) => {
+        const url = w.url || '';
+        const clean = cleanUrl(url);
+        const hasLink = !editing && clean;
+        
+        // 如果非编辑模式且有链接，同样渲染成 a 标签
+        const tag = hasLink ? 'a' : 'article';
+        const attrs = hasLink ? `href="${esc(clean)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;"` : '';
+
+        return `
+          <${tag} class="work-card ${hasLink ? 'has-link' : ''}" ${attrs} data-i="${i}" data-sort-index="${i}">
+            ${editing ? DRAG_HANDLE_HTML : ''}
+            <div class="work-head">
+              <h3 data-field="works" data-i="${i}" data-key="title">${w.title || ''}</h3>
+              <span class="work-data" data-field="works" data-i="${i}" data-key="data">${w.data || ''}</span>
+            </div>
+            <p data-field="works" data-i="${i}" data-key="desc">${w.desc || ''}</p>
+            ${url ? `<span class="work-link" data-field="works" data-i="${i}" data-key="url">${esc(url)}</span>` : ''}
+            ${editing ? `<button class="item-del" type="button" data-act="del-item" data-field="works" data-i="${i}" title="删除代表作">×</button>` : ''}
+          </${tag}>
+        `;
+      }).join('');
     }
     applyEditable(box);
   }
@@ -1356,13 +1421,17 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
           if (!Array.isArray(list[i].points)) list[i].points = [];
           list[i].points[j] = fieldEl.innerHTML;
         } else {
-          list[i][key] = fieldEl.innerHTML;
+          if (key === 'url') {
+            list[i][key] = fieldEl.textContent.trim();
+          } else {
+            list[i][key] = fieldEl.innerHTML;
+          }
+          
           if (key === 'lv') fieldEl.dataset.lv = fieldEl.textContent.trim();
           if (field === 'portfolio' && key === 'url') {
             const card = fieldEl.closest('.portfolio-card');
             if (card) {
               const url = fieldEl.textContent.trim();
-              card.dataset.url = url;
               fieldEl.classList.toggle('is-empty', !url);
             }
           }
@@ -1491,23 +1560,40 @@ window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","rol
     }
   });
 
+  /* 
+   * 卡片点击跳转兜底 (针对非 a 标签的兜底处理)
+   */
   $('#portfolioGrid').addEventListener('click', e => {
     if (editing) return;
     if (e.target.closest('.item-del') || e.target.closest('.drag-item')) return;
+    
+    // 如果标签本身就是 a 标签，原生已经处理了跳转
     const card = e.target.closest('.portfolio-card');
-    if (!card) return;
-    const url = card.dataset.url;
-    if (url) window.open(url, '_blank', 'noopener');
-    else toast('该入口还没填链接');
+    if (!card || card.tagName.toLowerCase() === 'a') return;
+
+    const i = Number(card.dataset.i);
+    const p = data.portfolio[i];
+    if (!p || !p.url) {
+      toast('该入口还没填链接');
+      return;
+    }
+    
+    window.open(cleanUrl(p.url), '_blank', 'noopener');
   });
 
   $('#workList').addEventListener('click', e => {
     if (editing) return;
     if (e.target.closest('.item-del') || e.target.closest('.drag-item')) return;
+    
+    // 如果标签本身就是 a 标签，原生已经处理了跳转
     const card = e.target.closest('.work-card');
-    if (!card) return;
-    const url = card.dataset.url;
-    if (url) window.open(url, '_blank', 'noopener');
+    if (!card || card.tagName.toLowerCase() === 'a') return;
+
+    const i = Number(card.dataset.i);
+    const w = data.works[i];
+    if (!w || !w.url) return;
+    
+    window.open(cleanUrl(w.url), '_blank', 'noopener');
   });
 
   const dropLine = document.createElement('div');
