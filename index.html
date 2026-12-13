@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人简历 | AIGC 视频创作专员</title>
+<meta name="description" content="张明 · 求职意向：AIGC 视频创作专员 · 动漫制作技术（大专 2026 届）">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#161c24;--ink-2:#4b5563;--ink-3:#8a94a3;
+  --line:#e8ebf0;--line-2:#f1f3f7;--bg:#eef1f5;
+  --accent:#2563eb;--accent-soft:#eef3ff;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  -webkit-font-smoothing:antialiased;padding:28px 20px 100px;
+}
+
+body.admin-disabled .admin-toggle,
+body.admin-disabled .admin-panel{display:none !important}
+
+.mini-bar{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:flex;align-items:center;gap:14px;padding:11px 26px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);transform:translateY(-110%);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1);font-size:13.5px;
+}
+body.mini-on .mini-bar{transform:translateY(0)}
+.mini-name{font-weight:700;letter-spacing:.02em}
+.mini-role{color:var(--accent);font-weight:600}
+.mini-phone{margin-left:auto;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+
+.admin-toggle{
+  position:fixed;right:20px;bottom:20px;z-index:120;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  display:grid;place-items:center;background:rgba(27,36,49,.92);color:#fff;
+  box-shadow:0 8px 24px -6px rgba(16,24,40,.55);
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.admin-toggle:hover{transform:translateY(-2px);box-shadow:0 12px 30px -6px rgba(16,24,40,.65);background:#111c2e}
+.admin-toggle .ico{font-size:20px;line-height:1}
+.admin-toggle .badge{
+  position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;
+  background:#f59e0b;border:2px solid #fff;display:none;
+}
+body.admin-on .admin-toggle .badge{display:block}
+
+.admin-panel{
+  position:fixed;right:20px;bottom:76px;z-index:119;width:210px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(16,24,40,.1);border-radius:14px;
+  box-shadow:0 18px 50px -12px rgba(16,24,40,.45);padding:10px;
+  display:flex;flex-direction:column;gap:4px;
+  animation:panelIn .18s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.admin-panel[hidden]{display:none}
+.admin-panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:2px 4px 8px;margin-bottom:2px;border-bottom:1px solid var(--line-2);
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);
+}
+.admin-close{border:none;background:transparent;cursor:pointer;color:var(--ink-3);font-size:16px;line-height:1;padding:2px 4px;border-radius:6px}
+.admin-close:hover{background:#eef2f8;color:var(--ink)}
+.admin-action{
+  display:flex;align-items:center;gap:8px;border:none;background:transparent;border-radius:9px;
+  font:inherit;font-size:13px;color:var(--ink-2);text-align:left;padding:9px 10px;cursor:pointer;white-space:nowrap;
+  transition:background .16s,color .16s;
+}
+.admin-action:hover{background:#eef2f8;color:var(--ink)}
+.admin-action.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.admin-action .ico{width:16px;text-align:center;font-size:14px}
+.admin-action.export{color:#0f766e}
+.admin-action.export:hover{background:#e7f7f1;color:#0f766e}
+
+#btnCancelEdit{display:none}
+body.editing #btnCancelEdit{display:flex}
+.admin-action.cancel{color:#b91c1c}
+.admin-action.cancel:hover{background:#fef2f2;color:#b91c1c}
+
+.page{
+  max-width:920px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 18px 50px -16px rgba(16,24,40,.18);
+}
+
+.hero{
+  position:relative;display:flex;gap:26px;align-items:flex-start;
+  padding:46px 48px 40px;color:#fff;
+  background:linear-gradient(135deg,#1e293b 0%,#27364d 46%,#1e3a63 100%);
+}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 220px at 88% -30%,rgba(96,165,250,.32),transparent 70%)}
+.hero > *{position:relative;z-index:1}
+
+.avatar{
+  position:relative;flex:none;width:78px;height:78px;border-radius:22px;
+  display:grid;place-items:center;font-size:32px;font-weight:700;color:#fff;letter-spacing:.02em;
+  background:linear-gradient(140deg,#3b82f6,#1e3a8a);
+  box-shadow:0 12px 28px -10px rgba(59,130,246,.9),inset 0 1px 0 rgba(255,255,255,.25);
+  cursor:default;
+}
+.avatar-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.avatar-img[hidden]{display:none}
+body.editing .avatar{cursor:pointer}
+body.editing .avatar::after{
+  content:"点击上传头像";position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;
+  background:rgba(15,23,42,.58);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;
+  text-align:center;padding:4px;opacity:0;transition:opacity .18s;pointer-events:none;
+}
+body.editing .avatar:hover::after{opacity:1}
+.avatar-remove{
+  display:none;position:absolute;top:-7px;right:-7px;z-index:3;width:22px;height:22px;
+  border-radius:50%;border:none;cursor:pointer;background:#ef4444;color:#fff;font-size:13px;line-height:1;
+  box-shadow:0 3px 10px rgba(239,68,68,.5);
+}
+body.editing .avatar.has-img .avatar-remove{display:grid;place-items:center}
+
+.hero-main{flex:1;min-width:0}
+.hero-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.name{font-size:30px;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.role-pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#dbeafe;
+  background:rgba(96,165,250,.18);border:1px solid rgba(147,197,253,.4);
+  padding:5px 13px;border-radius:999px;
+}
+.role-pill b{color:#fff;font-weight:600}
+.hero-sub{margin-top:8px;font-size:14px;color:#9db2cc;letter-spacing:.02em}
+.hero-meta{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-size:13.5px;color:#c7d5e8}
+.hero-meta li{display:flex;align-items:center;gap:7px}
+.hero-meta a{color:#c7d5e8;text-decoration:none;border-bottom:1px solid transparent;transition:.18s}
+.hero-meta a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.4)}
+.hero-meta .ico{font-size:13px;opacity:.85}
+.hero-badge{
+  flex:none;display:flex;flex-direction:column;gap:2px;text-align:right;
+  padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+}
+.hero-badge span{font-size:11.5px;color:#93a9c4;letter-spacing:.08em}
+.hero-badge strong{font-size:14px;font-weight:600;color:#fff}
+
+.section{padding:36px 48px;border-top:1px solid var(--line-2)}
+.sec-title{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:700;letter-spacing:.1em;margin-bottom:24px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.sub-title{margin:28px 0 14px;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
+.sub-title:first-child{margin-top:0}
+
+body:not(.editing) .is-empty{display:none !important}
+
+.drag-item{
+  display:none;width:18px;height:18px;padding:0;flex:none;
+  border:1px solid var(--line);border-radius:4px;
+  background:#fff;color:var(--ink-3);
+  font:inherit;font-size:11px;line-height:1;
+  cursor:grab;z-index:7;align-items:center;justify-content:center;
+  user-select:none;-webkit-user-select:none;
+  transition:background .16s,border-color .16s,color .16s;
+}
+body.editing .drag-item{display:inline-flex}
+.drag-item:hover{background:#eef2f8;border-color:#cfdcf5;color:var(--accent)}
+.drag-item:active{cursor:grabbing}
+
+.dragging-item{opacity:.35 !important}
+
+.skill-list li > .drag-item{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+body.editing .skill-list li{padding-left:26px}
+
+.cert > .drag-item{position:absolute;left:4px;top:50%;transform:translateY(-50%)}
+body.editing .cert{padding-left:28px}
+
+.portfolio-card > .drag-item{position:absolute;left:4px;top:50%;transform:translateY(-50%)}
+body.editing .portfolio-card{padding-left:28px}
+
+.work-card > .drag-item{position:absolute;left:6px;top:14px}
+body.editing .work-card{padding-left:32px}
+
+.exp > .drag-item{position:absolute;left:-18px;top:6px}
+
+.exp-points li > .drag-item{position:absolute;left:2px;top:50%;transform:translateY(-50%)}
+body.editing .exp-points li{padding-left:34px}
+body.editing .exp-points li::before{left:22px}
+
+.summary li > .drag-item{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+body.editing .summary li{padding-left:30px}
+body.editing .summary li::before{left:20px}
+
+.tool-chip > .drag-item{position:static;margin-right:2px}
+body.editing .tool-chip{padding-left:4px}
+
+.drop-line{
+  position:fixed;display:none;height:2px;
+  background:var(--accent);border-radius:1px;
+  z-index:9999;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(37,99,235,.18);
+}
+
+.tool-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 12px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid #dbe7fb;
+  font-size:13px;font-weight:600;color:#1d4ed8;line-height:1.4;
+  position:relative;
+}
+body.editing .tool-chip{padding-right:6px}
+.chip-del{
+  display:none;border:none;background:transparent;cursor:pointer;
+  color:#1d4ed8;font-size:14px;line-height:1;padding:0 2px;border-radius:4px;
+}
+body.editing .chip-del{display:inline-block}
+.chip-del:hover{color:#b91c1c}
+
+.skill-list{list-style:none;display:grid;gap:13px}
+.skill-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);line-height:1.78;position:relative}
+.lv{
+  flex:none;margin-top:4px;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700;
+  white-space:nowrap;letter-spacing:.02em;background:var(--accent-soft);color:var(--accent);
+}
+.lv[data-lv="精通"]{background:#fff5e6;color:#b45309}
+.lv[data-lv="掌握"]{background:#eaf1ff;color:#1d4ed8}
+.lv[data-lv="可独立完成"]{background:#e7f7f1;color:#0f766e}
+body.editing .skill-list li{padding-right:24px}
+
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cert{
+  display:flex;align-items:center;gap:12px;padding:13px 15px;
+  border:1px solid var(--line);border-radius:12px;background:#fcfdff;
+  transition:.2s;position:relative;
+}
+.cert:hover{border-color:#cfdcf5;background:#f8fbff}
+body.editing .cert{padding-right:36px}
+.cert-ico{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.cert strong{display:block;font-size:14px;font-weight:600;line-height:1.4}
+.cert em{display:block;font-style:normal;font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.cert.honor .cert-ico{background:#b45309;box-shadow:0 0 0 4px #fff5e6}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.portfolio-card{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+  background:#fcfdff;transition:.2s;position:relative;cursor:pointer;
+}
+.portfolio-card:hover{border-color:#cfdcf5;background:#f8fbff;box-shadow:0 10px 24px -16px rgba(16,24,40,.3)}
+body.editing .portfolio-card{cursor:default;padding-right:36px}
+.pf-body{flex:1;min-width:0}
+.pf-body strong{display:block;font-size:14px;font-weight:700;line-height:1.4}
+.pf-url{
+  display:block;font-size:12px;color:var(--accent);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pf-url.is-empty{color:var(--ink-3);}
+
+.work-list{display:grid;gap:12px}
+.work-card{
+  position:relative;padding:16px 18px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;transition:.2s;cursor:pointer;
+}
+.work-card:hover{border-color:#cfdcf5;background:#f8fbff;box-shadow:0 12px 28px -18px rgba(16,24,40,.35)}
+body.editing .work-card{cursor:default;padding-right:36px}
+.work-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.work-head h3{font-size:15px;font-weight:700;line-height:1.4}
+.work-data{
+  font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#0f766e;
+  background:#e7f7f1;padding:2px 9px;border-radius:999px;white-space:nowrap;
+}
+.work-card p{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.7}
+.work-link{
+  display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);
+  text-decoration:underline;text-underline-offset:3px;word-break:break-all;
+}
+
+.exp{position:relative;padding-left:24px;margin-bottom:28px}
+.exp:last-child{margin-bottom:0}
+.exp::before{content:"";position:absolute;left:0;top:8px;bottom:-8px;width:2px;background:var(--line-2)}
+.exp:last-child::before{display:none}
+.exp::after{content:"";position:absolute;left:-4px;top:7px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--accent)}
+body.editing .exp{padding-right:26px}
+.exp-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.exp-head h3{font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.exp-date{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-3);white-space:nowrap;letter-spacing:.02em}
+.exp-org{font-size:13.5px;color:var(--accent);font-weight:500;margin:3px 0 10px}
+.exp-points{list-style:none;display:grid;gap:8px}
+.exp-points li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink-2);line-height:1.78}
+.exp-points li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:#c3ccd9}
+body.editing .exp-points li{padding-right:24px}
+.hl{color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,#fde68a 62%);padding:0 1px}
+
+.item-del{
+  display:none;position:absolute;top:-7px;right:-7px;z-index:6;
+  width:20px;height:20px;border-radius:50%;border:none;cursor:pointer;
+  background:#ef4444;color:#fff;font-size:12px;line-height:1;
+  box-shadow:0 3px 8px rgba(239,68,68,.45);
+}
+body.editing .item-del{display:grid;place-items:center}
+.item-del:hover{background:#dc2626}
+
+.exp-points .item-del,
+.summary .item-del{top:50%;right:0;transform:translateY(-50%)}
+
+.list-actions{display:none;margin-top:16px}
+body.editing .list-actions{display:block}
+.item-add{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:10px;cursor:pointer;
+  border:1px dashed #b9cbee;background:#f7faff;color:var(--accent);
+  font:inherit;font-size:13px;font-weight:600;transition:.18s;
+}
+.item-add:hover{background:#eef4ff;border-color:var(--accent)}
+.item-add-small{
+  display:none;margin-top:8px;padding:3px 10px;border-radius:7px;cursor:pointer;
+  border:1px dashed #b9cbee;background:#f7faff;color:var(--accent);
+  font:inherit;font-size:12px;font-weight:600;
+}
+body.editing .item-add-small{display:inline-block}
+.list-empty{
+  color:var(--ink-3);font-size:13.5px;padding:14px 0;
+  border:1.5px dashed var(--line);border-radius:12px;text-align:center;
+  list-style:none;
+}
+
+.edu-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.edu-head h3{font-size:16px;font-weight:700}
+.edu-head span{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink-3)}
+.edu-major{font-size:14px;color:var(--accent);font-weight:500;margin:4px 0 14px}
+.edu-rows{display:grid;gap:9px}
+.edu-row{display:flex;gap:14px;font-size:14px;color:var(--ink-2);line-height:1.75}
+.edu-row .k{flex:none;width:78px;color:var(--ink-3);font-size:13px;font-weight:600;letter-spacing:.04em}
+.edu-row .v{flex:1;min-width:0}
+
+.summary{background:#f8fafc;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:20px 22px}
+.summary ul{list-style:none;display:grid;gap:9px}
+.summary li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.summary li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+body.editing .summary li{padding-right:24px}
+
+body.editing [data-k],body.editing [data-field]{
+  outline:1px dashed #c2d1e8;outline-offset:3px;border-radius:4px;transition:outline-color .2s,background .2s;
+}
+body.editing [data-k]:hover,body.editing [data-field]:hover{outline-color:#9db8e0}
+body.editing [data-k]:focus,body.editing [data-field]:focus{outline:2px solid var(--accent);outline-offset:3px;background:rgba(37,99,235,.06)}
+
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);z-index:300;
+  padding:10px 20px;border-radius:12px;background:rgba(20,28,40,.94);color:#fff;
+  font-size:13.5px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:.26s cubic-bezier(.22,.61,.36,1);box-shadow:0 12px 30px -10px rgba(0,0,0,.4);
+  max-width:90vw;white-space:normal;text-align:center;line-height:1.5;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:720px){
+  body{padding:12px 10px 90px}
+  .page{border-radius:16px}
+  .hero{padding:30px 22px;flex-direction:column;gap:16px}
+  .hero-badge{text-align:left;align-self:flex-start}
+  .avatar{width:64px;height:64px;border-radius:18px;font-size:26px}
+  .name{font-size:25px}
+  .section{padding:26px 22px}
+  .cert-grid,.portfolio-grid{grid-template-columns:1fr}
+  .edu-row .k{width:66px}
+  .mini-bar{padding:9px 16px;gap:10px;font-size:12.5px}
+  .mini-phone{display:none}
+  .admin-toggle{right:14px;bottom:14px;width:44px;height:44px}
+  .admin-toggle .ico{font-size:19px}
+  .admin-panel{right:14px;bottom:66px;width:190px;padding:8px}
+  .admin-action{font-size:12.5px;padding:8px 9px}
+  .work-head{flex-direction:column;align-items:flex-start;gap:6px}
+  .exp > .drag-item{left:-14px}
+}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  html,body{background:#fff !important;padding:0 !important}
+  .admin-toggle,.admin-panel,.mini-bar,.toast,.avatar-remove,.item-del,.item-add,.item-add-small,.list-actions,.chip-del,.drag-item,.drop-line{display:none !important}
+  .page{max-width:none;border-radius:0;box-shadow:none;margin:0}
+  .hero{padding:22px 26px;background:#1e293b !important}
+  .name{font-size:24px}
+  .avatar{width:62px;height:62px;border-radius:16px;font-size:24px}
+  .section{padding:18px 26px}
+  .sec-title{margin-bottom:14px}
+  .exp,.cert,.portfolio-card,.work-card,.summary{break-inside:avoid;page-break-inside:avoid}
+  .skill-list{gap:9px}
+  .portfolio-grid{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  body.editing [data-k],body.editing [data-field]{outline:none !important;background:none !important}
+  body.editing .skill-list li,body.editing .cert,body.editing .exp,body.editing .exp-points li,body.editing .summary li,body.editing .work-card,body.editing .portfolio-card{padding-right:0 !important}
+  body.editing .skill-list li{padding-left:0 !important}
+  body.editing .cert,body.editing .portfolio-card,body.editing .work-card{padding-left:15px !important}
+  body.editing .exp-points li{padding-left:16px !important}
+  body.editing .summary li{padding-left:16px !important}
+  body.editing .exp-points li::before{left:2px !important}
+  body.editing .summary li::before{left:2px !important}
+  a{text-decoration:none;color:inherit}
+  .is-empty{display:none !important}
+}
+</style>
+</head>
+<body class="admin-disabled">
+
+<script id="resume-bootstrap">
+window.__RESUME_EXPORTED__ = true;
+window.__RESUME_BOOTSTRAP__ = {"content":{"avatar":"郑","name":"郑欣玉","role":"AIGC创作评测工程师","sub":"大专 · 动漫制作技术 · 2027届毕业生","phone":"15159350129","email":"3478958142@qq.com","city":"福州","available":"2027年3月","eduSchool":"福州软件职业技术学院","eduDate":"2023.09 – 2026.06","eduMajor":"动漫制作技术 · 大专（全日制）","eduRank":"7 / 51（前 10%）","eduCourse":"二维场景设计（96/100）、二维角色设计（93.6/100）、动画剧本分镜设计（94.2/100）、二维动画短片实训（90/100）、数字特效进阶（90/100）、人工智能应用实训（84/100）"},"data":{"tools":["lib TV","即梦","可灵","剪映","running hub"],"skills":[{"lv":"掌握","text":"AI 视频生成工具（可灵、即梦、lib TV），可独立完成剧情创作→资产生成→分镜脚本 → 分镜出图 → 视频生成 → 成片的 AIGC 视频全流程"},{"lv":"掌握","text":"能独立完成角色三视图、场景概念图的批量生成与风格统一"},{"lv":"掌握","text":"Premiere Pro 与剪映专业版，可独立完成 AIGC 短视频的剪辑、字幕、调色与音效包装，单条 一到五分钟成片"}],"certs":[{"title":"动画制作员三级证书","sub":"2026.09.23"}],"portfolio":[{"name":"作品合集 · 网盘","url":""}],"works":[{"title":"AIGC 水彩风短片《传承》","desc":"独立完成脚本、分镜、AI 出图与视频生成，后期剪辑调色与配音。","data":"\u003cbr>","url":""},{"title":"AIGC写实CG风格《零号》","desc":"AI全流程制作，后期调整体调色与配音","data":"\u003cbr>","url":""}],"exps":[{"title":"AIGC 视频创作商单 ·系列短片","date":"2026.03– 2026.09","org":"个人承接外包项目","points":["为本地商家制作AIGC系列短片10集，单条报价200/1分钟","独立完成剧本分镜、资产生成、视频生成与剪辑交付。"]},{"title":"AIGC 漫剧创作实训 · 全流程制作","date":"2026.03 – 2026.08","org":"福州软件职业技术学院 ——2026年春季特训营AIGC漫剧工坊、暑期AI漫剧设计","points":["使用可灵、即梦、story独立完成3条&nbsp;AI 生成短片。","用 剪映 完成 \u003cspan class=\"hl\">13条\u003c/span>AIGC 视频的剪辑、字幕与音效包装。"]},{"title":"AIGC视频制作实训 · 漫剧","date":"2026.03 – 2026.07","org":"福州软件职业技术学院 ·——校企合作项目","points":["负责部分美术资产生成、分镜绘制与 AI 出图、成片剪辑与音效匹配、独立完成 \u003cspan class=\"hl\">8集\u003c/span>内容，审核全部通过。","负责分镜绘制与 AI 出图、，合作完成成片剪辑与音效匹配，共&nbsp;&nbsp;\u003cspan class=\"hl\" style=\"color: rgb(22, 28, 36);\">1集\u003c/span>内容，审核通过。"]}],"practices":[{"title":"校园AI党宣视频项目制作","date":"2026.11 – 2026.12","org":"XX 职业技术学院","points":["负责学校党宣内容的策划、生成与剪辑，累计产出 \u003cspan class=\"hl\">2 条\u003c/span>，最高单条点赞 \u003cspan class=\"hl\">3000+\u003c/span>。"]}],"honors":[{"title":"元宇宙特训营AI漫剧工坊二等奖","sub":"AIGC 视频类 · 2026.04"},{"title":"暑期AI漫剧设计三等奖","sub":"AIGC视频类·2026.08"},{"title":"2025~2026学年第一学期二等奖学金","sub":""},{"title":"2025~2026学年第二学期三等奖学金","sub":""}],"summary":["熟悉 AIGC 视频创作全流程，累计完成 20+ 条 AI 生成漫剧、短片，能独立完成从脚本到成片的交付。","习惯复盘创作效果，实训期间累计整理生成参数与出片记录 100+ 条，习惯保存可复用的提示词库与工作流。","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">具备较强的规则意识和数据处理能力。在工作中，我习惯条理清晰地推进任务，擅长搭建标准化、高效率的流程体系。做事踏实可靠，对细节把控严格，能够确保各项工作按规范落实。\u003c/span>","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">具备较强的内驱力、自信心。喜欢有明确目标感的工作，具备一定的说服力和沟通协调能力。\u003c/span>","\u003cspan style=\"color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);\">更倾向于解决实际问题，注重看得见、摸得着的实操成果。擅长将宏观的规划转化为具体的执行动作，确保方案能够真刀真枪地落地见效。\u003c/span>"]},"avatar":""};
+</script>
+
+<div class="mini-bar" id="miniBar">
+  <span class="mini-name" id="miniName">郑欣玉</span>
+  <span class="mini-role">求职意向 · <span id="miniRole">AIGC创作评测工程师</span></span>
+  <span class="mini-phone" id="miniPhone">15159350129</span>
+</div>
+
+<button class="admin-toggle" id="adminToggle" type="button">
+  <span class="ico">🛡</span>
+  <span class="badge"></span>
+</button>
+
+<div class="admin-panel" id="adminPanel" hidden="">
+  <div class="admin-panel-head">
+    <span>管理员模式</span>
+    <button class="admin-close" id="adminClose" type="button" title="关闭面板">×</button>
+  </div>
+  <button class="admin-action" id="btnEdit" type="button"><span class="ico">✎</span><span class="txt">编辑内容</span></button>
+  <button class="admin-action cancel" id="btnCancelEdit" type="button"><span class="ico">↺</span><span class="txt">取消编辑</span></button>
+  <button class="admin-action" id="btnSave" type="button"><span class="ico">💾</span><span class="txt">保存到本机</span></button>
+  <button class="admin-action export" id="btnExport" type="button"><span class="ico">⬇</span><span class="txt">导出网页</span></button>
+</div>
+
+<main class="page" id="page">
+
+  <header class="hero" id="hero">
+    <div class="avatar" id="avatarBox" title="编辑模式下点击可上传头像">
+      <img class="avatar-img" id="avatarImg" alt="头像" hidden="">
+      <span data-k="avatar">郑</span>
+      <button class="avatar-remove" id="avatarRemove" type="button" title="移除头像">×</button>
+    </div>
+    <div class="hero-main">
+      <div class="hero-row">
+        <h1 class="name"><span data-k="name">郑欣玉</span></h1>
+        <span class="role-pill">求职意向 · <b data-k="role">AIGC创作评测工程师</b></span>
+      </div>
+      <p class="hero-sub"><span data-k="sub">大专 · 动漫制作技术 · 2027届毕业生</span></p>
+      <ul class="hero-meta">
+        <li><span class="ico">📞</span><a href="tel:13800000000"><span data-k="phone">15159350129</span></a></li>
+        <li><span class="ico">✉️</span><a href="mailto:zhangming@example.com"><span data-k="email">3478958142@qq.com</span></a></li>
+        <li><span class="ico">📍</span>意向城市：<span data-k="city">福州</span></li>
+      </ul>
+    </div>
+    <div class="hero-badge">
+      <span>可到岗时间</span>
+      <strong data-k="available">2027年3月</strong>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="sec-title"><span class="sec-num">01</span>核心技能与工具</h2>
+
+    <div class="tool-cloud" id="toolCloud" data-sortable="tools">
+        <span class="tool-chip" data-sort-index="0">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="tools" data-i="0" data-key="text">lib TV</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="0" title="删除标签">×</button>
+        </span>
+      
+        <span class="tool-chip" data-sort-index="1">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="tools" data-i="1" data-key="text">即梦</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="1" title="删除标签">×</button>
+        </span>
+      
+        <span class="tool-chip" data-sort-index="2">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="tools" data-i="2" data-key="text">可灵</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="2" title="删除标签">×</button>
+        </span>
+      
+        <span class="tool-chip" data-sort-index="3">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="tools" data-i="3" data-key="text">剪映</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="3" title="删除标签">×</button>
+        </span>
+      
+        <span class="tool-chip" data-sort-index="4">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="tools" data-i="4" data-key="text">running hub</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="4" title="删除标签">×</button>
+        </span>
+      </div>
+    <div class="list-actions">
+      <button class="item-add" type="button" data-act="add-tool">＋ 添加工具标签</button>
+    </div>
+
+    <h3 class="sub-title">技能</h3>
+    <ul class="skill-list" id="skillList" data-sortable="skills">
+        <li data-sort-index="0">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="lv" data-lv="掌握" data-field="skills" data-i="0" data-key="lv">掌握</span>
+          <span data-field="skills" data-i="0" data-key="text">AI 视频生成工具（可灵、即梦、lib TV），可独立完成剧情创作→资产生成→分镜脚本 → 分镜出图 → 视频生成 → 成片的 AIGC 视频全流程</span>
+          <button class="item-del" type="button" data-act="del-item" data-field="skills" data-i="0" title="删除这条技能">×</button>
+        </li>
+      
+        <li data-sort-index="1">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="lv" data-lv="掌握" data-field="skills" data-i="1" data-key="lv">掌握</span>
+          <span data-field="skills" data-i="1" data-key="text">能独立完成角色三视图、场景概念图的批量生成与风格统一</span>
+          <button class="item-del" type="button" data-act="del-item" data-field="skills" data-i="1" title="删除这条技能">×</button>
+        </li>
+      
+        <li data-sort-index="2">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="lv" data-lv="掌握" data-field="skills" data-i="2" data-key="lv">掌握</span>
+          <span data-field="skills" data-i="2" data-key="text">Premiere Pro 与剪映专业版，可独立完成 AIGC 短视频的剪辑、字幕、调色与音效包装，单条 一到五分钟成片</span>
+          <button class="item-del" type="button" data-act="del-item" data-field="skills" data-i="2" title="删除这条技能">×</button>
+        </li>
+      </ul>
+    <div class="list-actions">
+      <button class="item-add" type="button" data-act="add-item" data-field="skills">＋ 添加技能</button>
+    </div>
+
+    <div id="certBlock">
+      <h3 class="sub-title">职业资格证书</h3>
+      <div class="cert-grid" id="certGrid" data-sortable="certs">
+        <div class="cert" data-sort-index="0">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="certs" data-i="0" data-key="title">动画制作员三级证书</strong>
+            <em data-field="certs" data-i="0" data-key="sub">2026.09.23</em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="certs" data-i="0" title="删除这个证书">×</button>
+        </div>
+      </div>
+      <div class="list-actions">
+        <button class="item-add" type="button" data-act="add-item" data-field="certs">＋ 添加证书</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title"><span class="sec-num">02</span>作品集与代表作</h2>
+
+    <div id="portfolioBlock">
+      <h3 class="sub-title">作品集入口</h3>
+      <div class="portfolio-grid" id="portfolioGrid" data-sortable="portfolio">
+          <div class="portfolio-card" data-url="" data-i="0" data-sort-index="0">
+            <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+            <div class="pf-body">
+              <strong data-field="portfolio" data-i="0" data-key="name">作品合集 · 网盘</strong>
+              <span class="pf-url is-empty" data-field="portfolio" data-i="0" data-key="url">待补充链接</span>
+            </div>
+            <button class="item-del" type="button" data-act="del-item" data-field="portfolio" data-i="0" title="删除入口">×</button>
+          </div>
+        </div>
+      <div class="list-actions">
+        <button class="item-add" type="button" data-act="add-item" data-field="portfolio">＋ 添加作品集入口</button>
+      </div>
+    </div>
+
+    <div id="worksBlock">
+      <h3 class="sub-title">精选代表作</h3>
+      <div class="work-list" id="workList" data-sortable="works">
+        <article class="work-card" data-url="" data-sort-index="0">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <div class="work-head">
+            <h3 data-field="works" data-i="0" data-key="title">AIGC 水彩风短片《传承》</h3>
+            <span class="work-data" data-field="works" data-i="0" data-key="data"><br></span>
+          </div>
+          <p data-field="works" data-i="0" data-key="desc">独立完成脚本、分镜、AI 出图与视频生成，后期剪辑调色与配音。</p>
+          
+          <button class="item-del" type="button" data-act="del-item" data-field="works" data-i="0" title="删除代表作">×</button>
+        </article>
+      
+        <article class="work-card" data-url="" data-sort-index="1">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <div class="work-head">
+            <h3 data-field="works" data-i="1" data-key="title">AIGC写实CG风格《零号》</h3>
+            <span class="work-data" data-field="works" data-i="1" data-key="data"><br></span>
+          </div>
+          <p data-field="works" data-i="1" data-key="desc">AI全流程制作，后期调整体调色与配音</p>
+          
+          <button class="item-del" type="button" data-act="del-item" data-field="works" data-i="1" title="删除代表作">×</button>
+        </article>
+      </div>
+      <div class="list-actions">
+        <button class="item-add" type="button" data-act="add-item" data-field="works">＋ 添加代表作</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title"><span class="sec-num">03</span>实习 / 实训 / 商业项目</h2>
+    <div id="expList" data-sortable="exps">
+      <article class="exp" data-sort-index="0">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <button class="item-del" type="button" data-act="del-item" data-field="exps" data-i="0" title="删除这段经历">×</button>
+        <div class="exp-head">
+          <h3 data-field="exps" data-i="0" data-key="title">AIGC 视频创作商单 ·系列短片</h3>
+          <span class="exp-date" data-field="exps" data-i="0" data-key="date">2026.03– 2026.09</span>
+        </div>
+        <p class="exp-org" data-field="exps" data-i="0" data-key="org">个人承接外包项目</p>
+        <ul class="exp-points" data-sortable="points" data-exp-index="0" data-exp-field="exps">
+          
+      <li data-sort-index="0">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="exps" data-i="0" data-key="points" data-j="0">为本地商家制作AIGC系列短片10集，单条报价200/1分钟</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="exps" data-i="0" data-j="0" title="删除这条要点">×</button>
+      </li>
+    
+      <li data-sort-index="1">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="exps" data-i="0" data-key="points" data-j="1">独立完成剧本分镜、资产生成、视频生成与剪辑交付。</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="exps" data-i="0" data-j="1" title="删除这条要点">×</button>
+      </li>
+    
+        </ul>
+        <button class="item-add-small" type="button" data-act="add-point" data-field="exps" data-i="0">＋ 添加要点</button>
+      </article>
+    
+      <article class="exp" data-sort-index="1">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <button class="item-del" type="button" data-act="del-item" data-field="exps" data-i="1" title="删除这段经历">×</button>
+        <div class="exp-head">
+          <h3 data-field="exps" data-i="1" data-key="title">AIGC 漫剧创作实训 · 全流程制作</h3>
+          <span class="exp-date" data-field="exps" data-i="1" data-key="date">2026.03 – 2026.08</span>
+        </div>
+        <p class="exp-org" data-field="exps" data-i="1" data-key="org">福州软件职业技术学院 ——2026年春季特训营AIGC漫剧工坊、暑期AI漫剧设计</p>
+        <ul class="exp-points" data-sortable="points" data-exp-index="1" data-exp-field="exps">
+          
+      <li data-sort-index="0">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="exps" data-i="1" data-key="points" data-j="0">使用可灵、即梦、story独立完成3条&nbsp;AI 生成短片。</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="exps" data-i="1" data-j="0" title="删除这条要点">×</button>
+      </li>
+    
+      <li data-sort-index="1">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="exps" data-i="1" data-key="points" data-j="1">用 剪映 完成 <span class="hl">13条</span>AIGC 视频的剪辑、字幕与音效包装。</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="exps" data-i="1" data-j="1" title="删除这条要点">×</button>
+      </li>
+    
+        </ul>
+        <button class="item-add-small" type="button" data-act="add-point" data-field="exps" data-i="1">＋ 添加要点</button>
+      </article>
+    
+      <article class="exp" data-sort-index="2">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <button class="item-del" type="button" data-act="del-item" data-field="exps" data-i="2" title="删除这段经历">×</button>
+        <div class="exp-head">
+          <h3 data-field="exps" data-i="2" data-key="title">AIGC视频制作实训 · 漫剧</h3>
+          <span class="exp-date" data-field="exps" data-i="2" data-key="date">2026.03 – 2026.07</span>
+        </div>
+        <p class="exp-org" data-field="exps" data-i="2" data-key="org">福州软件职业技术学院 ·——校企合作项目</p>
+        <ul class="exp-points" data-sortable="points" data-exp-index="2" data-exp-field="exps">
+          
+      <li data-sort-index="0">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="exps" data-i="2" data-key="points" data-j="0">负责部分美术资产生成、分镜绘制与 AI 出图、成片剪辑与音效匹配、独立完成 <span class="hl">8集</span>内容，审核全部通过。</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="exps" data-i="2" data-j="0" title="删除这条要点">×</button>
+      </li>
+    
+      <li data-sort-index="1">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="exps" data-i="2" data-key="points" data-j="1">负责分镜绘制与 AI 出图、，合作完成成片剪辑与音效匹配，共&nbsp;&nbsp;<span class="hl" style="color: rgb(22, 28, 36);">1集</span>内容，审核通过。</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="exps" data-i="2" data-j="1" title="删除这条要点">×</button>
+      </li>
+    
+        </ul>
+        <button class="item-add-small" type="button" data-act="add-point" data-field="exps" data-i="2">＋ 添加要点</button>
+      </article>
+    </div>
+    <div class="list-actions">
+      <button class="item-add" type="button" data-act="add-item" data-field="exps">＋ 添加经历</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title"><span class="sec-num">04</span>校园实践 / 兼职经历</h2>
+    <div id="practiceList" data-sortable="practices">
+      <article class="exp" data-sort-index="0">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <button class="item-del" type="button" data-act="del-item" data-field="practices" data-i="0" title="删除这段经历">×</button>
+        <div class="exp-head">
+          <h3 data-field="practices" data-i="0" data-key="title">校园AI党宣视频项目制作</h3>
+          <span class="exp-date" data-field="practices" data-i="0" data-key="date">2026.11 – 2026.12</span>
+        </div>
+        <p class="exp-org" data-field="practices" data-i="0" data-key="org">XX 职业技术学院</p>
+        <ul class="exp-points" data-sortable="points" data-exp-index="0" data-exp-field="practices">
+          
+      <li data-sort-index="0">
+        <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+        <span data-field="practices" data-i="0" data-key="points" data-j="0">负责学校党宣内容的策划、生成与剪辑，累计产出 <span class="hl">2 条</span>，最高单条点赞 <span class="hl">3000+</span>。</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="practices" data-i="0" data-j="0" title="删除这条要点">×</button>
+      </li>
+    
+        </ul>
+        <button class="item-add-small" type="button" data-act="add-point" data-field="practices" data-i="0">＋ 添加要点</button>
+      </article>
+    </div>
+    <div class="list-actions">
+      <button class="item-add" type="button" data-act="add-item" data-field="practices">＋ 添加校园实践</button>
+    </div>
+  </section>
+
+  <section class="section" id="honorSection">
+    <h2 class="sec-title"><span class="sec-num">05</span>竞赛 / 荣誉</h2>
+    <div class="cert-grid" id="honorGrid" data-sortable="honors">
+        <div class="cert honor" data-sort-index="0">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="honors" data-i="0" data-key="title">元宇宙特训营AI漫剧工坊二等奖</strong>
+            <em data-field="honors" data-i="0" data-key="sub">AIGC 视频类 · 2026.04</em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="honors" data-i="0" title="删除这条荣誉">×</button>
+        </div>
+      
+        <div class="cert honor" data-sort-index="1">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="honors" data-i="1" data-key="title">暑期AI漫剧设计三等奖</strong>
+            <em data-field="honors" data-i="1" data-key="sub">AIGC视频类·2026.08</em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="honors" data-i="1" title="删除这条荣誉">×</button>
+        </div>
+      
+        <div class="cert honor" data-sort-index="2">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="honors" data-i="2" data-key="title">2025~2026学年第一学期二等奖学金</strong>
+            <em data-field="honors" data-i="2" data-key="sub"></em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="honors" data-i="2" title="删除这条荣誉">×</button>
+        </div>
+      
+        <div class="cert honor" data-sort-index="3">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="honors" data-i="3" data-key="title">2025~2026学年第二学期三等奖学金</strong>
+            <em data-field="honors" data-i="3" data-key="sub"></em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="honors" data-i="3" title="删除这条荣誉">×</button>
+        </div>
+      </div>
+    <div class="list-actions">
+      <button class="item-add" type="button" data-act="add-item" data-field="honors">＋ 添加荣誉</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title"><span class="sec-num">06</span>教育背景</h2>
+    <div class="edu-head">
+      <h3 data-k="eduSchool">福州软件职业技术学院</h3>
+      <span data-k="eduDate">2023.09 – 2026.06</span>
+    </div>
+    <p class="edu-major" data-k="eduMajor">动漫制作技术 · 大专（全日制）</p>
+    <div class="edu-rows">
+      <div class="edu-row">
+        <span class="k">专业排名</span>
+        <span class="v" data-k="eduRank">7 / 51（前 10%）</span>
+      </div>
+      <div class="edu-row">
+        <span class="k">核心课程</span>
+        <span class="v" data-k="eduCourse">二维场景设计（96/100）、二维角色设计（93.6/100）、动画剧本分镜设计（94.2/100）、二维动画短片实训（90/100）、数字特效进阶（90/100）、人工智能应用实训（84/100）</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title"><span class="sec-num">07</span>自我评价</h2>
+    <div class="summary">
+      <ul id="summaryList" data-sortable="summary">
+        <li data-sort-index="0">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="summary" data-i="0" data-key="text">熟悉 AIGC 视频创作全流程，累计完成 20+ 条 AI 生成漫剧、短片，能独立完成从脚本到成片的交付。</span>
+          <button class="item-del" type="button" data-act="del-summary" data-i="0" title="删除这条">×</button>
+        </li>
+      
+        <li data-sort-index="1">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="summary" data-i="1" data-key="text">习惯复盘创作效果，实训期间累计整理生成参数与出片记录 100+ 条，习惯保存可复用的提示词库与工作流。</span>
+          <button class="item-del" type="button" data-act="del-summary" data-i="1" title="删除这条">×</button>
+        </li>
+      
+        <li data-sort-index="2">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="summary" data-i="2" data-key="text"><span style="color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);">具备较强的规则意识和数据处理能力。在工作中，我习惯条理清晰地推进任务，擅长搭建标准化、高效率的流程体系。做事踏实可靠，对细节把控严格，能够确保各项工作按规范落实。</span></span>
+          <button class="item-del" type="button" data-act="del-summary" data-i="2" title="删除这条">×</button>
+        </li>
+      
+        <li data-sort-index="3">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="summary" data-i="3" data-key="text"><span style="color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);">具备较强的内驱力、自信心。喜欢有明确目标感的工作，具备一定的说服力和沟通协调能力。</span></span>
+          <button class="item-del" type="button" data-act="del-summary" data-i="3" title="删除这条">×</button>
+        </li>
+      
+        <li data-sort-index="4">
+          <button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>
+          <span data-field="summary" data-i="4" data-key="text"><span style="color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell, &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);">更倾向于解决实际问题，注重看得见、摸得着的实操成果。擅长将宏观的规划转化为具体的执行动作，确保方案能够真刀真枪地落地见效。</span></span>
+          <button class="item-del" type="button" data-act="del-summary" data-i="4" title="删除这条">×</button>
+        </li>
+      </ul>
+    </div>
+    <div class="list-actions">
+      <button class="item-add" type="button" data-act="add-summary">＋ 添加自我评价</button>
+    </div>
+  </section>
+
+</main>
+
+<input type="file" id="avatarFile" accept="image/*" hidden="">
+
+<script>
+(function () {
+  'use strict';
+
+  const EXPORTED = !!window.__RESUME_EXPORTED__;
+  const isLocalFile = location.protocol === 'file:';
+  const forceAdmin = new URLSearchParams(location.search).get('admin') === '1';
+  const ADMIN_ENABLED = forceAdmin || (!EXPORTED && isLocalFile);
+
+  const KEY_CONTENT = 'resume.content.v1';
+  const KEY_DATA    = 'resume.data.v3';
+  const KEY_AVATAR  = 'resume.avatar.v1';
+
+  const BOOT = window.__RESUME_BOOTSTRAP__;
+
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+  const DRAG_HANDLE_HTML = '<button type="button" class="drag-item" title="拖动排序" tabindex="-1">⠿</button>';
+
+  const BUILTIN_DEFAULT = {
+    tools: ['可灵', '即梦', 'Runway', 'Pika', 'Midjourney', 'Stable Diffusion', 'ComfyUI', 'Premiere Pro', 'After Effects', '剪映', '达芬奇'],
+    skills: [
+      { lv: '精通', text: 'AI 视频生成工具（可灵、即梦、Runway、Pika），可独立完成分镜脚本 → 分镜出图 → 视频生成 → 成片的 AIGC 视频全流程' },
+      { lv: '精通', text: 'Midjourney 与 Stable Diffusion（含 ControlNet 控图），能独立完成角色三视图、场景概念图的批量生成与风格统一' },
+      { lv: '掌握', text: 'Premiere Pro 与剪映专业版，可独立完成 AIGC 短视频的剪辑、字幕、调色与音效包装，单条 3 分钟以内成片' },
+      { lv: '掌握', text: 'After Effects 基础合成与动效，能独立完成 AIGC 视频的片头、转场与 MG 动画包装' },
+      { lv: '可独立完成', text: 'ComfyUI 工作流搭建，实现「文生图 → 图生视频 → 首尾帧控制」的 AIGC 视频制作组合流程' }
+    ],
+    certs: [
+      { title: '1+X 动画制作职业技能等级证书（中级）', sub: '教育部 1+X 试点 · 2024.06' },
+      { title: 'Adobe 认证专家 · Premiere Pro / After Effects', sub: 'Adobe 国际认证 · 2024.03' },
+      { title: '可灵 AI 视频创作营官方结业证书', sub: '可灵 AI 官方 · 2024.08' }
+    ],
+    portfolio: [
+      { name: '作品合集 · 网盘', url: '' }
+    ],
+    works: [
+      {
+        title: 'AIGC 国风短片《山海》',
+        desc: '独立完成脚本、分镜、AI 出图与视频生成，PR 剪辑调色。',
+        data: 'B 站播放 12 万 · 完播率 42%',
+        url: ''
+      },
+      {
+        title: '某品牌 30 秒 AIGC 广告片',
+        desc: '可灵生成主镜头 + ComfyUI 控图，48 小时内完成脚本到成片交付。',
+        data: '客户复购 2 次 · 单条报价 800 元',
+        url: ''
+      }
+    ],
+    exps: [
+      {
+        title: 'AIGC 视频商单 · 本地商家产品短视频',
+        date: '2024.07 – 2024.08',
+        org: '自由接单 · 3 家本地商家',
+        points: [
+          '为 3 家本地商家制作 AIGC 产品短视频，单条报价 <span class="hl">300—800 元</span>，客户复购 <span class="hl">2 次</span>。',
+          '独立完成脚本、AI 出图、视频生成与剪辑交付，单条平均交付周期 <span class="hl">48 小时</span>。'
+        ]
+      },
+      {
+        title: 'AIGC 短视频创作实训 · 全流程制作',
+        date: '2024.09 – 2024.12',
+        org: 'XX 职业技术学院 · 数字媒体实训中心',
+        points: [
+          '使用可灵、即梦独立完成 <span class="hl">15 条</span> AI 生成短视频，单条最高播放 <span class="hl">12 万</span>，完播率 <span class="hl">42%</span>。',
+          '搭建 ComfyUI + ControlNet 角色一致性工作流，把同一角色跨镜头出图一致率从 <span class="hl">60% 提升到 90%</span>。',
+          '用 Premiere Pro 完成 <span class="hl">18 条</span>AIGC 视频的剪辑、字幕与音效包装，平均单条交付时间从 5 小时压缩到 <span class="hl">3 小时</span>。'
+        ]
+      },
+      {
+        title: '动漫短片制作实训 · 分镜与 AI 出图',
+        date: '2024.03 – 2024.06',
+        org: 'XX 职业技术学院 · 校企合作项目',
+        points: [
+          '负责分镜绘制与 AI 出图，独立完成 <span class="hl">32 个</span>分镜画面，其中 <span class="hl">28 个</span>被项目组采用。',
+          '使用 Runway 图生视频完成 <span class="hl">10 个</span>动态镜头，累计素材时长 <span class="hl">4 分 20 秒</span>。',
+          '协助完成成片剪辑与音效匹配，作品在校级展映中获「<span class="hl">最佳视觉表现</span>」。'
+        ]
+      }
+    ],
+    practices: [
+      {
+        title: '校园新媒体中心 · 视频组',
+        date: '2023.09 – 2025.06',
+        org: 'XX 职业技术学院新媒体中心',
+        points: [
+          '负责校园活动 AIGC 短视频的策划、生成与剪辑，累计产出 <span class="hl">20+ 条</span>，最高单条点赞 <span class="hl">3000+</span>。',
+          '引入 AI 配音与自动字幕工具，单条视频后期时间缩短 <span class="hl">50%</span>，形成可复用的 AIGC 视频模板。'
+        ]
+      }
+    ],
+    honors: [
+      { title: '全国大学生广告艺术大赛 · 省级二等奖', sub: 'AIGC 视频类 · 2024.09' }
+    ],
+    summary: [
+      '熟悉 AIGC 视频全流程，累计完成 <span class="hl">30+ 条</span> AI 生成短视频与 1 条完整 AIGC 广告片，能独立完成从脚本到成片的交付。',
+      '习惯用数据复盘创作效果，实训期间累计整理生成参数与出片记录 <span class="hl">200+ 条</span>，形成可复用的提示词库与工作流。',
+      '能在 <span class="hl">48 小时</span>内完成一条 30 秒商业级 AIGC 短片交付，兼顾质量与效率。'
+    ]
+  };
+
+  const DEFAULT_DATA = (BOOT && BOOT.data) ? BOOT.data : BUILTIN_DEFAULT;
+
+  let data = null;
+  let editing = false;
+  let avatarData = '';
+  let editSnapshot = null;
+
+  let toastTimer = null;
+  function toast(msg) {
+    let t = $('#toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.className = 'toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  const avatarBox = $('#avatarBox');
+  const avatarImg = $('#avatarImg');
+  const avatarFile = $('#avatarFile');
+
+  function setAvatar(dataUrl) {
+    avatarData = dataUrl || '';
+    if (avatarData) {
+      avatarImg.src = avatarData;
+      avatarImg.hidden = false;
+      avatarBox.classList.add('has-img');
+    } else {
+      avatarImg.removeAttribute('src');
+      avatarImg.hidden = true;
+      avatarBox.classList.remove('has-img');
+    }
+  }
+
+  function compressImage(file, maxSize, cb) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => toast('⚠ 图片读取失败，请换一张试试');
+      img.src = e.target.result;
+    };
+    reader.onerror = () => toast('⚠ 图片读取失败');
+    reader.readAsDataURL(file);
+  }
+
+  avatarBox.addEventListener('click', e => {
+    if (e.target.closest('#avatarRemove')) return;
+    if (!editing) return;
+    avatarFile.click();
+  });
+
+  avatarFile.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { toast('请选择图片文件'); return; }
+    compressImage(f, 192, dataUrl => {
+      setAvatar(dataUrl);
+      toast('✓ 头像已更新（点保存或完成编辑后生效）');
+    });
+  });
+
+  $('#avatarRemove').addEventListener('click', e => {
+    e.stopPropagation();
+    if (!editing) return;
+    setAvatar('');
+    toast('已移除头像（点保存或完成编辑后生效）');
+  });
+
+  function normalizeData(d) {
+    const base = JSON.parse(JSON.stringify(BUILTIN_DEFAULT));
+    if (!d || typeof d !== 'object') return base;
+    return {
+      tools: Array.isArray(d.tools) ? d.tools : base.tools,
+      skills: Array.isArray(d.skills) ? d.skills : base.skills,
+      certs: Array.isArray(d.certs) ? d.certs : base.certs,
+      portfolio: Array.isArray(d.portfolio) ? d.portfolio : base.portfolio,
+      works: Array.isArray(d.works) ? d.works : base.works,
+      exps: Array.isArray(d.exps) ? d.exps : base.exps,
+      practices: Array.isArray(d.practices) ? d.practices : base.practices,
+      honors: Array.isArray(d.honors) ? d.honors : base.honors,
+      summary: Array.isArray(d.summary) ? d.summary : base.summary
+    };
+  }
+
+  function hydrate() {
+    if (BOOT && BOOT.content) {
+      $$('[data-k]').forEach(el => {
+        if (BOOT.content[el.dataset.k] != null) el.innerHTML = BOOT.content[el.dataset.k];
+      });
+    }
+    if (BOOT && BOOT.avatar) setAvatar(BOOT.avatar);
+
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY_CONTENT) || 'null');
+      if (c) {
+        $$('[data-k]').forEach(el => {
+          if (c[el.dataset.k] != null) el.innerHTML = c[el.dataset.k];
+        });
+      }
+    } catch (e) {}
+
+    try {
+      const raw = localStorage.getItem(KEY_DATA);
+      if (raw) data = normalizeData(JSON.parse(raw));
+      else data = normalizeData(DEFAULT_DATA);
+    } catch (e) {
+      data = normalizeData(DEFAULT_DATA);
+    }
+
+    try {
+      const a = localStorage.getItem(KEY_AVATAR);
+      if (a) setAvatar(a);
+    } catch (e) {}
+  }
+
+  function collectContent() {
+    const c = {};
+    $$('[data-k]').forEach(el => { c[el.dataset.k] = el.innerHTML; });
+    return c;
+  }
+
+  function persist(silent) {
+    try {
+      localStorage.setItem(KEY_CONTENT, JSON.stringify(collectContent()));
+      localStorage.setItem(KEY_DATA, JSON.stringify(data));
+      if (avatarData) localStorage.setItem(KEY_AVATAR, avatarData);
+      else localStorage.removeItem(KEY_AVATAR);
+      if (!silent) toast('✓ 已保存到本机浏览器');
+    } catch (err) {
+      toast('⚠ 保存失败：' + err.message);
+    }
+  }
+
+  function takeSnapshot() {
+    return {
+      data: JSON.parse(JSON.stringify(data)),
+      content: collectContent(),
+      avatar: avatarData || ''
+    };
+  }
+
+  function restoreSnapshot(s) {
+    if (!s) return;
+    data = normalizeData(JSON.parse(JSON.stringify(s.data)));
+    $$('[data-k]').forEach(el => {
+      if (s.content && s.content[el.dataset.k] != null) el.innerHTML = s.content[el.dataset.k];
+    });
+    setAvatar(s.avatar || '');
+    renderAll();
+    syncMini();
+  }
+
+  function syncMini() {
+    const get = k => {
+      const el = document.querySelector('[data-k="' + k + '"]');
+      return el ? el.textContent.trim() : '';
+    };
+    const name = get('name'), role = get('role'), phone = get('phone');
+    if (name) $('#miniName').textContent = name;
+    if (role) $('#miniRole').textContent = role;
+    if (phone) $('#miniPhone').textContent = phone;
+  }
+
+  function applyEditable(root) {
+    $$('[data-field]', root).forEach(el => {
+      if (editing) el.setAttribute('contenteditable', 'true');
+      else el.removeAttribute('contenteditable');
+    });
+  }
+
+  function toggleEmpty(el, empty) {
+    if (!el) return;
+    el.classList.toggle('is-empty', !!empty);
+  }
+
+  function renderTools() {
+    const box = $('#toolCloud');
+    if (!data.tools.length) {
+      box.innerHTML = '<span class="list-empty" style="display:block">暂无工具标签</span>';
+    } else {
+      box.innerHTML = data.tools.map((t, i) => `
+        <span class="tool-chip" data-sort-index="${i}">
+          ${DRAG_HANDLE_HTML}
+          <span data-field="tools" data-i="${i}" data-key="text">${esc(t)}</span>
+          <button class="chip-del" type="button" data-act="del-tool" data-i="${i}" title="删除标签">×</button>
+        </span>
+      `).join('');
+    }
+    applyEditable(box);
+  }
+
+  function renderSkills() {
+    const list = $('#skillList');
+    if (!data.skills.length) {
+      list.innerHTML = '<li class="list-empty">暂无技能内容</li>';
+    } else {
+      list.innerHTML = data.skills.map((s, i) => `
+        <li data-sort-index="${i}">
+          ${DRAG_HANDLE_HTML}
+          <span class="lv" data-lv="${esc(s.lv || '')}" data-field="skills" data-i="${i}" data-key="lv">${s.lv || ''}</span>
+          <span data-field="skills" data-i="${i}" data-key="text">${s.text || ''}</span>
+          <button class="item-del" type="button" data-act="del-item" data-field="skills" data-i="${i}" title="删除这条技能">×</button>
+        </li>
+      `).join('');
+    }
+    applyEditable(list);
+  }
+
+  function renderCerts() {
+    const grid = $('#certGrid');
+    const block = $('#certBlock');
+    toggleEmpty(block, !data.certs.length);
+    if (!data.certs.length) {
+      grid.innerHTML = '<div class="list-empty" style="grid-column:1/-1">暂无证书，可点下方添加</div>';
+    } else {
+      grid.innerHTML = data.certs.map((c, i) => `
+        <div class="cert" data-sort-index="${i}">
+          ${DRAG_HANDLE_HTML}
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="certs" data-i="${i}" data-key="title">${c.title || ''}</strong>
+            <em data-field="certs" data-i="${i}" data-key="sub">${c.sub || ''}</em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="certs" data-i="${i}" title="删除这个证书">×</button>
+        </div>
+      `).join('');
+    }
+    applyEditable(grid);
+  }
+
+  function renderHonors() {
+    const grid = $('#honorGrid');
+    const section = $('#honorSection');
+    toggleEmpty(section, !data.honors.length);
+    if (!data.honors.length) {
+      grid.innerHTML = '<div class="list-empty" style="grid-column:1/-1">暂无竞赛 / 荣誉，可点下方添加</div>';
+    } else {
+      grid.innerHTML = data.honors.map((h, i) => `
+        <div class="cert honor" data-sort-index="${i}">
+          ${DRAG_HANDLE_HTML}
+          <span class="cert-ico"></span>
+          <div style="flex:1;min-width:0">
+            <strong data-field="honors" data-i="${i}" data-key="title">${h.title || ''}</strong>
+            <em data-field="honors" data-i="${i}" data-key="sub">${h.sub || ''}</em>
+          </div>
+          <button class="item-del" type="button" data-act="del-item" data-field="honors" data-i="${i}" title="删除这条荣誉">×</button>
+        </div>
+      `).join('');
+    }
+    applyEditable(grid);
+  }
+
+  function renderPortfolio() {
+    const box = $('#portfolioGrid');
+    const block = $('#portfolioBlock');
+    toggleEmpty(block, !data.portfolio.length);
+    if (!data.portfolio.length) {
+      box.innerHTML = '<div class="list-empty" style="grid-column:1/-1">暂无作品集入口，可点下方添加或保持隐藏</div>';
+    } else {
+      box.innerHTML = data.portfolio.map((p, i) => {
+        const url = p.url || '';
+        return `
+          <div class="portfolio-card" data-url="${esc(url)}" data-i="${i}" data-sort-index="${i}">
+            ${DRAG_HANDLE_HTML}
+            <div class="pf-body">
+              <strong data-field="portfolio" data-i="${i}" data-key="name">${esc(p.name || '')}</strong>
+              <span class="pf-url ${url ? '' : 'is-empty'}" data-field="portfolio" data-i="${i}" data-key="url">${url ? esc(url) : '待补充链接'}</span>
+            </div>
+            <button class="item-del" type="button" data-act="del-item" data-field="portfolio" data-i="${i}" title="删除入口">×</button>
+          </div>
+        `;
+      }).join('');
+    }
+    applyEditable(box);
+  }
+
+  function renderWorks() {
+    const box = $('#workList');
+    if (!data.works.length) {
+      box.innerHTML = '<div class="list-empty">暂无精选代表作，可点下方添加</div>';
+    } else {
+      box.innerHTML = data.works.map((w, i) => `
+        <article class="work-card" data-url="${esc(w.url || '')}" data-sort-index="${i}">
+          ${DRAG_HANDLE_HTML}
+          <div class="work-head">
+            <h3 data-field="works" data-i="${i}" data-key="title">${w.title || ''}</h3>
+            <span class="work-data" data-field="works" data-i="${i}" data-key="data">${w.data || ''}</span>
+          </div>
+          <p data-field="works" data-i="${i}" data-key="desc">${w.desc || ''}</p>
+          ${w.url ? `<span class="work-link" data-field="works" data-i="${i}" data-key="url">${esc(w.url)}</span>` : ''}
+          <button class="item-del" type="button" data-act="del-item" data-field="works" data-i="${i}" title="删除代表作">×</button>
+        </article>
+      `).join('');
+    }
+    applyEditable(box);
+  }
+
+  function expHTML(e, i, field) {
+    const points = (e.points || []).map((p, j) => `
+      <li data-sort-index="${j}">
+        ${DRAG_HANDLE_HTML}
+        <span data-field="${field}" data-i="${i}" data-key="points" data-j="${j}">${p}</span>
+        <button class="item-del" type="button" data-act="del-point" data-field="${field}" data-i="${i}" data-j="${j}" title="删除这条要点">×</button>
+      </li>
+    `).join('');
+    return `
+      <article class="exp" data-sort-index="${i}">
+        ${DRAG_HANDLE_HTML}
+        <button class="item-del" type="button" data-act="del-item" data-field="${field}" data-i="${i}" title="删除这段经历">×</button>
+        <div class="exp-head">
+          <h3 data-field="${field}" data-i="${i}" data-key="title">${e.title || ''}</h3>
+          <span class="exp-date" data-field="${field}" data-i="${i}" data-key="date">${e.date || ''}</span>
+        </div>
+        <p class="exp-org" data-field="${field}" data-i="${i}" data-key="org">${e.org || ''}</p>
+        <ul class="exp-points" data-sortable="points" data-exp-index="${i}" data-exp-field="${field}">
+          ${points || '<li class="list-empty">暂无要点，点击下方按钮添加</li>'}
+        </ul>
+        <button class="item-add-small" type="button" data-act="add-point" data-field="${field}" data-i="${i}">＋ 添加要点</button>
+      </article>
+    `;
+  }
+
+  function renderExpList(field, sel) {
+    const box = $(sel);
+    const arr = data[field] || [];
+    if (!arr.length) box.innerHTML = '<div class="list-empty">暂无内容</div>';
+    else box.innerHTML = arr.map((e, i) => expHTML(e, i, field)).join('');
+    applyEditable(box);
+  }
+
+  function renderSummary() {
+    const list = $('#summaryList');
+    if (!data.summary.length) {
+      list.innerHTML = '<li class="list-empty">暂无内容</li>';
+    } else {
+      list.innerHTML = data.summary.map((t, i) => `
+        <li data-sort-index="${i}">
+          ${DRAG_HANDLE_HTML}
+          <span data-field="summary" data-i="${i}" data-key="text">${t}</span>
+          <button class="item-del" type="button" data-act="del-summary" data-i="${i}" title="删除这条">×</button>
+        </li>
+      `).join('');
+    }
+    applyEditable(list);
+  }
+
+  function applyDraggable() {
+    $$('[data-sort-index]').forEach(el => {
+      if (editing) el.setAttribute('draggable', 'true');
+      else el.removeAttribute('draggable');
+    });
+  }
+
+  function renderAll() {
+    renderTools();
+    renderSkills();
+    renderCerts();
+    renderPortfolio();
+    renderWorks();
+    renderExpList('exps', '#expList');
+    renderExpList('practices', '#practiceList');
+    renderHonors();
+    renderSummary();
+    applyDraggable();
+  }
+
+  let autoTimer = null;
+  function schedulePersist(immediate) {
+    clearTimeout(autoTimer);
+    if (editing) return;
+    if (immediate) { persist(true); return; }
+    autoTimer = setTimeout(() => { persist(true); syncMini(); }, 600);
+  }
+
+  document.addEventListener('input', e => {
+    if (!editing) return;
+    const fieldEl = e.target.closest('[data-field]');
+    if (fieldEl) {
+      const field = fieldEl.dataset.field;
+      const i = Number(fieldEl.dataset.i);
+      const key = fieldEl.dataset.key;
+      const j = fieldEl.dataset.j !== undefined ? Number(fieldEl.dataset.j) : null;
+
+      if (field === 'tools') {
+        data.tools[i] = fieldEl.textContent;
+      } else if (field === 'summary') {
+        data.summary[i] = fieldEl.innerHTML;
+      } else {
+        const list = data[field];
+        if (!list || !list[i]) return;
+        if (j !== null && key === 'points') {
+          if (!Array.isArray(list[i].points)) list[i].points = [];
+          list[i].points[j] = fieldEl.innerHTML;
+        } else {
+          list[i][key] = fieldEl.innerHTML;
+          if (key === 'lv') fieldEl.dataset.lv = fieldEl.textContent.trim();
+          if (field === 'portfolio' && key === 'url') {
+            const card = fieldEl.closest('.portfolio-card');
+            if (card) {
+              const url = fieldEl.textContent.trim();
+              card.dataset.url = url;
+              fieldEl.classList.toggle('is-empty', !url);
+            }
+          }
+        }
+      }
+      return;
+    }
+    if (e.target.closest('[data-k]')) return;
+  });
+
+  function blankItem(field) {
+    if (field === 'skills') return { lv: '掌握', text: '' };
+    if (field === 'certs') return { title: '', sub: '' };
+    if (field === 'portfolio') return { name: '', url: '' };
+    if (field === 'works') return { title: '', desc: '', data: '', url: '' };
+    if (field === 'exps' || field === 'practices') return { title: '', date: '', org: '', points: [''] };
+    if (field === 'honors') return { title: '', sub: '' };
+    return null;
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+
+    if (act === 'add-tool') {
+      if (!editing) return;
+      data.tools.push('新工具');
+      renderTools();
+      applyDraggable();
+      const idx = data.tools.length - 1;
+      setTimeout(() => {
+        const el = document.querySelector(`[data-field="tools"][data-i="${idx}"]`);
+        if (el) { el.focus(); document.execCommand && document.execCommand('selectAll', false, null); }
+      }, 60);
+      return;
+    }
+
+    if (act === 'del-tool') {
+      if (!editing) return;
+      data.tools.splice(Number(btn.dataset.i), 1);
+      renderTools();
+      applyDraggable();
+      return;
+    }
+
+    if (act === 'add-summary') {
+      if (!editing) return;
+      data.summary.push('');
+      renderSummary();
+      applyDraggable();
+      const idx = data.summary.length - 1;
+      setTimeout(() => {
+        const el = document.querySelector(`[data-field="summary"][data-i="${idx}"]`);
+        if (el) el.focus();
+      }, 60);
+      return;
+    }
+
+    if (act === 'del-summary') {
+      if (!editing) return;
+      data.summary.splice(Number(btn.dataset.i), 1);
+      renderSummary();
+      applyDraggable();
+      return;
+    }
+
+    if (act === 'add-item') {
+      if (!editing) return;
+      const field = btn.dataset.field;
+      const item = blankItem(field);
+      if (!item) return;
+      data[field].push(item);
+      renderAll();
+      const idx = data[field].length - 1;
+      setTimeout(() => {
+        const els = $$(`[data-field="${field}"][data-i="${idx}"]`);
+        if (els[0]) {
+          els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+          els[0].focus();
+        }
+      }, 60);
+      return;
+    }
+
+    if (act === 'del-item') {
+      if (!editing) return;
+      const field = btn.dataset.field;
+      const i = Number(btn.dataset.i);
+      if (!confirm('确定删除这条内容？')) return;
+      data[field].splice(i, 1);
+      renderAll();
+      return;
+    }
+
+    if (act === 'add-point') {
+      if (!editing) return;
+      const field = btn.dataset.field;
+      const i = Number(btn.dataset.i);
+      if (!data[field][i]) return;
+      if (!Array.isArray(data[field][i].points)) data[field][i].points = [];
+      data[field][i].points.push('');
+      renderAll();
+      const j = data[field][i].points.length - 1;
+      setTimeout(() => {
+        const el = document.querySelector(`[data-field="${field}"][data-i="${i}"][data-key="points"][data-j="${j}"]`);
+        if (el) el.focus();
+      }, 60);
+      return;
+    }
+
+    if (act === 'del-point') {
+      if (!editing) return;
+      const field = btn.dataset.field;
+      const i = Number(btn.dataset.i);
+      const j = Number(btn.dataset.j);
+      if (!data[field][i] || !Array.isArray(data[field][i].points)) return;
+      data[field][i].points.splice(j, 1);
+      renderAll();
+    }
+  });
+
+  $('#portfolioGrid').addEventListener('click', e => {
+    if (editing) return;
+    if (e.target.closest('.item-del') || e.target.closest('.drag-item')) return;
+    const card = e.target.closest('.portfolio-card');
+    if (!card) return;
+    const url = card.dataset.url;
+    if (url) window.open(url, '_blank', 'noopener');
+    else toast('该入口还没填链接');
+  });
+
+  $('#workList').addEventListener('click', e => {
+    if (editing) return;
+    if (e.target.closest('.item-del') || e.target.closest('.drag-item')) return;
+    const card = e.target.closest('.work-card');
+    if (!card) return;
+    const url = card.dataset.url;
+    if (url) window.open(url, '_blank', 'noopener');
+  });
+
+  const dropLine = document.createElement('div');
+  dropLine.className = 'drop-line';
+  document.body.appendChild(dropLine);
+
+  let dragSrc = null;
+  let canDrag = false;
+
+  function clearDragState() {
+    if (dragSrc) dragSrc.classList.remove('dragging-item');
+    dragSrc = null;
+    canDrag = false;
+    dropLine.style.display = 'none';
+  }
+
+  document.addEventListener('mousedown', e => {
+    if (!editing) return;
+    canDrag = !!e.target.closest('.drag-item');
+  });
+
+  document.addEventListener('mouseup', () => {
+    canDrag = false;
+  });
+
+  document.addEventListener('dragstart', e => {
+    if (!editing) { e.preventDefault(); return; }
+    const item = e.target.closest('[data-sort-index]');
+    if (!item) { e.preventDefault(); return; }
+    if (!canDrag) { e.preventDefault(); return; }
+
+    dragSrc = item;
+    item.classList.add('dragging-item');
+
+    try {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', '');
+    } catch (err) {}
+  });
+
+  document.addEventListener('dragover', e => {
+    if (!dragSrc) return;
+
+    const overItem = e.target.closest('[data-sort-index]');
+    if (!overItem || overItem === dragSrc || overItem.parentNode !== dragSrc.parentNode) {
+      dropLine.style.display = 'none';
+      return;
+    }
+
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+
+    const rect = overItem.getBoundingClientRect();
+    const isAfter = e.clientY > rect.top + rect.height / 2;
+    const y = isAfter ? rect.bottom : rect.top;
+
+    dropLine.style.display = 'block';
+    dropLine.style.left = rect.left + 'px';
+    dropLine.style.width = rect.width + 'px';
+    dropLine.style.top = (y - 1) + 'px';
+  });
+
+  document.addEventListener('drop', e => {
+    if (!dragSrc) return;
+
+    const overItem = e.target.closest('[data-sort-index]');
+    if (!overItem || overItem === dragSrc || overItem.parentNode !== dragSrc.parentNode) {
+      clearDragState();
+      return;
+    }
+
+    e.preventDefault();
+
+    const container = dragSrc.parentNode;
+    const rect = overItem.getBoundingClientRect();
+    const isAfter = e.clientY > rect.top + rect.height / 2;
+
+    if (isAfter) {
+      container.insertBefore(dragSrc, overItem.nextSibling);
+    } else {
+      container.insertBefore(dragSrc, overItem);
+    }
+
+    const reordered = rebuildOrderFromDOM(container);
+    clearDragState();
+
+    if (reordered) {
+      renderAll();
+    }
+  });
+
+  document.addEventListener('dragend', () => {
+    clearDragState();
+  });
+
+  function rebuildOrderFromDOM(container) {
+    const field = container.dataset.sortable;
+    if (!field) return false;
+
+    const items = Array.from(container.querySelectorAll(':scope > [data-sort-index]'));
+    if (!items.length) return false;
+
+    if (field === 'points') {
+      const expIndex = Number(container.dataset.expIndex);
+      const expField = container.dataset.expField || 'exps';
+      if (!data[expField] || !data[expField][expIndex]) return false;
+
+      const oldPoints = data[expField][expIndex].points || [];
+      data[expField][expIndex].points = items.map(el => oldPoints[Number(el.dataset.sortIndex)]);
+      return true;
+    }
+
+    const oldArr = data[field];
+    if (!Array.isArray(oldArr)) return false;
+
+    data[field] = items.map(el => oldArr[Number(el.dataset.sortIndex)]);
+    return true;
+  }
+
+  const adminToggle = $('#adminToggle');
+  const adminPanel = $('#adminPanel');
+  const adminClose = $('#adminClose');
+  const btnEdit = $('#btnEdit');
+  const btnCancelEdit = $('#btnCancelEdit');
+  const btnSave = $('#btnSave');
+  const btnExport = $('#btnExport');
+
+  function updateAdminUI() {
+    document.body.classList.toggle('admin-on', editing);
+    adminPanel.hidden = !(editing || adminPanel.dataset.open === '1');
+  }
+
+  function setEdit(on, silent, opts) {
+    opts = opts || {};
+    if (!ADMIN_ENABLED) return;
+
+    if (on && !editing) {
+      editSnapshot = takeSnapshot();
+    }
+
+    editing = !!on;
+    document.body.classList.toggle('editing', editing);
+
+    $$('[data-k]').forEach(el => {
+      if (editing) el.setAttribute('contenteditable', 'true');
+      else el.removeAttribute('contenteditable');
+    });
+
+    renderAll();
+
+    btnEdit.classList.toggle('active', editing);
+    btnEdit.querySelector('.txt').textContent = editing ? '完成编辑' : '编辑内容';
+    btnEdit.querySelector('.ico').textContent = editing ? '✓' : '✎';
+
+    if (!editing) {
+      if (!opts.skipPersist) {
+        persist(true);
+        if (!silent) toast('✓ 修改已保存');
+      }
+      editSnapshot = null;
+      syncMini();
+    }
+
+    updateAdminUI();
+  }
+
+  function cancelEdit() {
+    if (!editing) return;
+
+    clearDragState();
+
+    if (editSnapshot) {
+      restoreSnapshot(editSnapshot);
+      try {
+        if (editSnapshot.avatar) localStorage.setItem(KEY_AVATAR, editSnapshot.avatar);
+        else localStorage.removeItem(KEY_AVATAR);
+      } catch (e) {}
+    }
+
+    setEdit(false, true, { skipPersist: true });
+    toast('已取消编辑，修改未保存');
+  }
+
+  adminToggle.addEventListener('click', () => {
+    if (!ADMIN_ENABLED) return;
+    if (editing) {
+      adminPanel.dataset.open = adminPanel.hidden ? '1' : '0';
+      adminPanel.hidden = adminPanel.dataset.open !== '1';
+      return;
+    }
+    adminPanel.dataset.open = adminPanel.hidden ? '1' : '0';
+    adminPanel.hidden = adminPanel.dataset.open !== '1';
+    updateAdminUI();
+  });
+
+  adminClose.addEventListener('click', () => {
+    adminPanel.dataset.open = '0';
+    adminPanel.hidden = true;
+    updateAdminUI();
+  });
+
+  btnEdit.addEventListener('click', () => setEdit(!editing));
+  btnCancelEdit.addEventListener('click', cancelEdit);
+
+  btnSave.addEventListener('click', () => {
+    persist(false);
+    syncMini();
+    if (editing) editSnapshot = takeSnapshot();
+  });
+
+  function buildExportedHTML() {
+    const payload = {
+      content: collectContent(),
+      data: data,
+      avatar: avatarData || ''
+    };
+
+    const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+
+    const clone = document.documentElement.cloneNode(true);
+
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.toast').forEach(el => el.remove());
+    clone.querySelectorAll('.drop-line').forEach(el => el.remove());
+    clone.querySelectorAll('[draggable]').forEach(el => el.removeAttribute('draggable'));
+    clone.querySelectorAll('.dragging-item').forEach(el => el.classList.remove('dragging-item'));
+
+    const body = clone.querySelector('body');
+    if (body) body.className = 'admin-disabled';
+
+    const panel = clone.querySelector('#adminPanel');
+    if (panel) {
+      panel.hidden = true;
+      panel.removeAttribute('data-open');
+    }
+
+    const toggle = clone.querySelector('#adminToggle');
+    if (toggle) toggle.removeAttribute('title');
+
+    const slot = clone.querySelector('#resume-bootstrap');
+    if (!slot) throw new Error('未找到数据占位脚本，请刷新页面后重试');
+
+    slot.textContent =
+      '\nwindow.__RESUME_EXPORTED__ = true;\n' +
+      'window.__RESUME_BOOTSTRAP__ = ' + json + ';\n';
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  async function saveExportedHTML(html) {
+    const filename = 'index.html';
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: filename,
+          types: [{ description: 'HTML 文件', accept: { 'text/html': ['.html', '.htm'] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        toast('✓ 已保存，请上传到 GitHub 覆盖原文件');
+        return true;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return false;
+        console.warn('showSaveFilePicker 失败，改用下载方式', err);
+      }
+    }
+
+    try {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      toast('✓ 已导出 index.html，若浏览器未下载请检查下载设置');
+      return true;
+    } catch (err) {
+      console.error('下载失败', err);
+    }
+
+    try {
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast('已在新标签页打开，请右键「另存为」保存为 index.html');
+      return true;
+    } catch (err) {
+      toast('⚠ 导出失败，请更换 Chrome / Edge 浏览器后重试');
+      return false;
+    }
+  }
+
+  btnExport.addEventListener('click', () => {
+    if (!ADMIN_ENABLED) return;
+
+    clearDragState();
+
+    if (editing) setEdit(false, true);
+    persist(true);
+
+    let html;
+    try {
+      html = buildExportedHTML();
+    } catch (err) {
+      console.error(err);
+      toast('⚠ 导出失败：' + (err.message || '未知错误'));
+      return;
+    }
+
+    saveExportedHTML(html);
+  });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a && editing) e.preventDefault();
+  });
+
+  const heroEl = $('#hero');
+  function onScroll() {
+    const bottom = heroEl.getBoundingClientRect().bottom;
+    document.body.classList.toggle('mini-on', bottom < 0);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function boot() {
+    document.body.classList.toggle('admin-disabled', !ADMIN_ENABLED);
+
+    hydrate();
+    renderAll();
+    syncMini();
+    onScroll();
+    adminPanel.dataset.open = '0';
+    adminPanel.hidden = true;
+    setEdit(false, true, { skipPersist: true });
+  }
+
+  boot();
+})();
+</script>
+
+</body></html>
